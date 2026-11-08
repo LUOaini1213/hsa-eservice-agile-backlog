@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LUOaini1213/hsa-eservice-agile-backlog/schemas/stories.schema.json",
+  "title": "Product backlog",
+  "type": "object",
+  "required": ["meta", "personas", "releases", "estimation", "epics", "story_map", "stories", "splitting"],
+  "additionalProperties": false,
+  "$defs": {
+    "storyId": {"type": "string", "pattern": "^S-[0-9]{2}$"},
+    "issueId": {"type": "string", "pattern": "^(A|B|P)-[0-9]{2}$"},
+    "points": {"enum": [1, 2, 3, 5, 8, 13]},
+    "wsjfValue": {"enum": [1, 2, 3, 5, 8, 13, 20]},
+    "text": {"type": "string", "minLength": 3},
+    "check": {
+      "type": "object",
+      "required": ["ok", "note"],
+      "additionalProperties": false,
+      "properties": {"ok": {"type": "boolean"}, "note": {"type": "string", "minLength": 5}}
+    },
+    "slice": {
+      "type": "object",
+      "required": ["id", "title", "points", "layers"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "title": {"$ref": "#/$defs/text"},
+        "stories": {"type": "array", "items": {"$ref": "#/$defs/storyId"}},
+        "points": {"type": "integer", "minimum": 1},
+        "layers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["question", "rules", "result"]}}
+      }
+    }
+  },
+  "properties": {
+    "meta": {"type": "object"},
+    "personas": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["id", "name", "source"], "additionalProperties": false,
+        "properties": {"id": {"type": "string"}, "name": {"$ref": "#/$defs/text"}, "source": {"$ref": "#/$defs/text"}}}
+    },
+    "releases": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["id", "name", "goal"], "additionalProperties": false,
+        "properties": {"id": {"type": "string", "pattern": "^R[0-9]$"}, "name": {"$ref": "#/$defs/text"}, "goal": {"$ref": "#/$defs/text"}}}
+    },
+    "estimation": {
+      "type": "object", "required": ["method", "anchors"],
+      "properties": {
+        "method": {"$ref": "#/$defs/text"},
+        "anchors": {"type": "array", "minItems": 2, "items": {"type": "object", "required": ["story", "points", "why"],
+          "properties": {"story": {"$ref": "#/$defs/storyId"}, "points": {"$ref": "#/$defs/points"}, "why": {"$ref": "#/$defs/text"}}}}
+      }
+    },
+    "epics": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["id", "name", "goal", "outcome_measure", "issues"], "additionalProperties": false,
+        "properties": {"id": {"type": "string", "pattern": "^E[0-9]$"}, "name": {"$ref": "#/$defs/text"}, "goal": {"$ref": "#/$defs/text"},
+          "outcome_measure": {"$ref": "#/$defs/text"}, "issues": {"type": "array", "items": {"$ref": "#/$defs/issueId"}}}}
+    },
+    "story_map": {
+      "type": "array", "minItems": 1,
+      "items": {"type": "object", "required": ["activity", "steps"], "additionalProperties": false,
+        "properties": {"activity": {"$ref": "#/$defs/text"}, "steps": {"type": "array", "minItems": 1, "items": {"type": "string"}}}}
+    },
+    "stories": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "epic", "title", "as_a", "i_want", "so_that", "map", "issues", "release", "moscow",
+                     "implemented_in_prototype", "depends_on", "estimate", "wsjf", "wsjf_rationale", "invest"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"$ref": "#/$defs/storyId"},
+          "epic": {"type": "string", "pattern": "^E[0-9]$"},
+          "title": {"$ref": "#/$defs/text"},
+          "as_a": {"type": "string"},
+          "i_want": {"$ref": "#/$defs/text"},
+          "so_that": {"$ref": "#/$defs/text"},
+          "map": {"type": "object", "required": ["activity", "step"], "additionalProperties": false,
+            "properties": {"activity": {"type": "string"}, "step": {"type": "string"}}},
+          "issues": {"type": "array", "items": {"$ref": "#/$defs/issueId"}},
+          "release": {"type": ["string", "null"]},
+          "moscow": {"enum": ["Must", "Should", "Could", "Won't"]},
+          "implemented_in_prototype": {"type": "boolean"},
+          "depends_on": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/storyId"}},
+          "estimate": {"type": "object", "required": ["points", "relative_to", "rationale"], "additionalProperties": false,
+            "properties": {"points": {"$ref": "#/$defs/points"}, "relative_to": {"$ref": "#/$defs/storyId"}, "rationale": {"type": "string", "minLength": 10}}},
+          "wsjf": {"type": "object", "required": ["business_value", "time_criticality", "risk_reduction", "score"], "additionalProperties": false,
+            "properties": {"business_value": {"$ref": "#/$defs/wsjfValue"}, "time_criticality": {"$ref": "#/$defs/wsjfValue"},
+              "risk_reduction": {"$ref": "#/$defs/wsjfValue"}, "score": {"type": "number"}}},
+          "wsjf_rationale": {"$ref": "#/$defs/text"},
+          "invest": {"type": "object", "required": ["independent", "negotiable", "valuable", "estimable", "small", "testable"], "additionalProperties": false,
+            "properties": {"independent": {"$ref": "#/$defs/check"}, "negotiable": {"$ref": "#/$defs/check"}, "valuable": {"$ref": "#/$defs/check"},
+              "estimable": {"$ref": "#/$defs/check"}, "small": {"$ref": "#/$defs/check"}, "testable": {"$ref": "#/$defs/check"}}}
+        }
+      }
+    },
+    "splitting": {
+      "type": "object", "required": ["parent", "options"],
+      "properties": {
+        "parent": {"type": "object", "required": ["id", "as_a", "i_want", "so_that", "points"]},
+        "options": {"type": "array", "minItems": 3,
+          "items": {"type": "object", "required": ["id", "dimension", "chosen", "reason", "slices"], "additionalProperties": false,
+            "properties": {"id": {"type": "string"}, "dimension": {"$ref": "#/$defs/text"}, "chosen": {"type": "boolean"},
+              "reason": {"$ref": "#/$defs/text"}, "slices": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/slice"}}}}}
+      }
+    }
+  }
+}

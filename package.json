@@ -1,0 +1,11 @@
+{
+  "name": "hsa-eservice-agile-backlog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Diagram renderers used by tools/render_diagrams.py (bpmn-js viewer and Mermaid, loaded into a headless browser).",
+  "license": "MIT",
+  "devDependencies": {
+    "bpmn-js": "17.11.1",
+    "mermaid": "11.4.1"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "epics": 6,
+  "stories": 34,
+  "stories_built_in_prototype": 22,
+  "story_points_total": 120,
+  "story_points_planned": 107,
+  "releases": 3,
+  "moscow": {
+    "Must": 14,
+    "Should": 16,
+    "Could": 3,
+    "Won't": 1
+  },
+  "scenarios": 46,
+  "scenarios_executable": 24,
+  "scenarios_spec_only": 22,
+  "executable_test_cases": 26,
+  "bpmn": {
+    "as-is": {
+      "tasks": 15,
+      "gateways": 4
+    },
+    "to-be": {
+      "tasks": 10,
+      "gateways": 5
+    }
+  },
+  "mutants": 51,
+  "mutant_groups": {
+    "backlog": 15,
+    "bpmn": 8,
+    "forecast": 3,
+    "gherkin": 6,
+    "harness": 3,
+    "prototype": 14,
+    "readme": 1,
+    "uml": 1
+  },
+  "forecast": {
+    "R1": {
+      "high": 4,
+      "likely": 5,
+      "low": 6
+    },
+    "R2": {
+      "high": 6,
+      "likely": 8,
+      "low": 11
+    },
+    "R3": {
+      "high": 8,
+      "likely": 10,
+      "low": 14
+    }
+  },
+  "velocity": {
+    "low": 8,
+    "likely": 11,
+    "high": 14
+  }
+}

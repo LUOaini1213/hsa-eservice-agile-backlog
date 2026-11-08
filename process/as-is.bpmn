@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  id="defs_as_is" targetNamespace="https://github.com/LUOaini1213/hsa-eservice-agile-backlog"
+                  exporter="tools/build_bpmn.py" exporterVersion="1.0">
+  <bpmn:collaboration id="collab_as_is">
+    <bpmn:documentation>As-Is: finding out what is needed to bring a Class B device to market (persona P1). Independent model, not produced with or for HSA.</bpmn:documentation>
+    <bpmn:participant id="pool_applicant" name="Applicant company (persona P1)" processRef="proc_applicant"/>
+    <bpmn:participant id="pool_share" name="HSA SHARE e-service (black box)"/>
+    <bpmn:messageFlow id="m1" name="Applications" sourceRef="t_submit" targetRef="pool_share"/>
+  </bpmn:collaboration>
+  <bpmn:process id="proc_applicant" name="Applicant company (persona P1)" isExecutable="false">
+    <bpmn:laneSet id="ls_proc_applicant">
+      <bpmn:lane id="lane_re" name="Regulatory executive">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_overview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_route_btn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_checker</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_table</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_guide</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_agree</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_stricter</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_agree_m</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_docs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_fees</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_licences</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_qms</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_lic_fee</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_access</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p_split</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_prepare</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p_join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>t_submit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_ca" name="Corppass administrator">
+        <bpmn:flowNodeRef>t_grant</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Device to bring to market">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="t_overview" name="Open Registration overview">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t_route_btn" name="Click &quot;Check device's route&quot; (opens google.com)">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t_checker" name="Follow link to requirements checker (HTTP 404)">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t_table" name="Interpret route table against the device">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t_guide" name="Read route guide conditions">
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="g_agree" name="Overview and guide agree?">
+      <bpmn:incoming>f6</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+      <bpmn:outgoing>f8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="t_stricter" name="Take the stricter reading or ask HSA">
+      <bpmn:incoming>f8</bpmn:incoming>
+      <bpmn:outgoing>f9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="g_agree_m">
+      <bpmn:incoming>f7</bpmn:incoming>
+      <bpmn:incoming>f9</bpmn:incoming>
+      <bpmn:outgoing>f10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="t_docs" name="Note documents for the route">
+      <bpmn:incoming>f10</bpmn:incoming>
+      <bpmn:outgoing>f11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t_fees" name="Add application and evaluation fees">
+      <bpmn:incoming>f11</bpmn:incoming>
+      <bpmn:outgoing>f12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t_licences" name="Work out licences from licence pages">
+      <bpmn:incoming>f12</bpmn:incoming>
+      <bpmn:outgoing>f13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t_qms" name="Work out acceptable QMS evidence">
+      <bpmn:incoming>f13</bpmn:incoming>
+      <bpmn:outgoing>f14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t_lic_fee" name="Find licence fee and multiply">
+      <bpmn:incoming>f14</bpmn:incoming>
+      <bpmn:outgoing>f15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="t_access" name="Find SHARE access steps in Quick Guide PDF">
+      <bpmn:incoming>f15</bpmn:incoming>
+      <bpmn:outgoing>f16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="p_split">
+      <bpmn:incoming>f16</bpmn:incoming>
+      <bpmn:outgoing>f17</bpmn:outgoing>
+      <bpmn:outgoing>f18</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:manualTask id="t_prepare" name="Prepare documents and QMS certificate">
+      <bpmn:incoming>f17</bpmn:incoming>
+      <bpmn:outgoing>f19</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="t_grant" name="Add SHARE e-service and grant access">
+      <bpmn:incoming>f18</bpmn:incoming>
+      <bpmn:outgoing>f20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="p_join">
+      <bpmn:incoming>f19</bpmn:incoming>
+      <bpmn:incoming>f20</bpmn:incoming>
+      <bpmn:outgoing>f21</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sendTask id="t_submit" name="Submit licence and registration applications">
+      <bpmn:incoming>f21</bpmn:incoming>
+      <bpmn:outgoing>f22</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="end" name="Applications submitted">
+      <bpmn:incoming>f22</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="t_overview"/>
+    <bpmn:sequenceFlow id="f2" sourceRef="t_overview" targetRef="t_route_btn"/>
+    <bpmn:sequenceFlow id="f3" sourceRef="t_route_btn" targetRef="t_checker"/>
+    <bpmn:sequenceFlow id="f4" sourceRef="t_checker" targetRef="t_table"/>
+    <bpmn:sequenceFlow id="f5" sourceRef="t_table" targetRef="t_guide"/>
+    <bpmn:sequenceFlow id="f6" sourceRef="t_guide" targetRef="g_agree"/>
+    <bpmn:sequenceFlow id="f7" name="Yes" sourceRef="g_agree" targetRef="g_agree_m"/>
+    <bpmn:sequenceFlow id="f8" name="No" sourceRef="g_agree" targetRef="t_stricter"/>
+    <bpmn:sequenceFlow id="f9" sourceRef="t_stricter" targetRef="g_agree_m"/>
+    <bpmn:sequenceFlow id="f10" sourceRef="g_agree_m" targetRef="t_docs"/>
+    <bpmn:sequenceFlow id="f11" sourceRef="t_docs" targetRef="t_fees"/>
+    <bpmn:sequenceFlow id="f12" sourceRef="t_fees" targetRef="t_licences"/>
+    <bpmn:sequenceFlow id="f13" sourceRef="t_licences" targetRef="t_qms"/>
+    <bpmn:sequenceFlow id="f14" sourceRef="t_qms" targetRef="t_lic_fee"/>
+    <bpmn:sequenceFlow id="f15" sourceRef="t_lic_fee" targetRef="t_access"/>
+    <bpmn:sequenceFlow id="f16" sourceRef="t_access" targetRef="p_split"/>
+    <bpmn:sequenceFlow id="f17" sourceRef="p_split" targetRef="t_prepare"/>
+    <bpmn:sequenceFlow id="f18" sourceRef="p_split" targetRef="t_grant"/>
+    <bpmn:sequenceFlow id="f19" sourceRef="t_prepare" targetRef="p_join"/>
+    <bpmn:sequenceFlow id="f20" sourceRef="t_grant" targetRef="p_join"/>
+    <bpmn:sequenceFlow id="f21" sourceRef="p_join" targetRef="t_submit"/>
+    <bpmn:sequenceFlow id="f22" sourceRef="t_submit" targetRef="end"/>
+    <bpmn:textAnnotation id="a1"><bpmn:text>A-01: dead end</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="as_a1" sourceRef="a1" targetRef="t_route_btn"/>
+    <bpmn:textAnnotation id="a2"><bpmn:text>A-02: dead end</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="as_a2" sourceRef="a2" targetRef="t_checker"/>
+    <bpmn:textAnnotation id="a3"><bpmn:text>Decisions 1-2; A-03, A-16</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="as_a3" sourceRef="a3" targetRef="t_table"/>
+    <bpmn:textAnnotation id="a4"><bpmn:text>A-04: wrong immediate route forfeits fees</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="as_a4" sourceRef="a4" targetRef="g_agree"/>
+    <bpmn:textAnnotation id="a5"><bpmn:text>Decisions 3-4; A-08, A-09</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="as_a5" sourceRef="a5" targetRef="t_fees"/>
+    <bpmn:textAnnotation id="a6"><bpmn:text>Decisions 5-8; A-06</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="as_a6" sourceRef="a6" targetRef="t_qms"/>
+    <bpmn:textAnnotation id="a7"><bpmn:text>Decision 9: steps only in a PDF</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="as_a7" sourceRef="a7" targetRef="t_access"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="dia_as_is" name="As-Is: finding out what is needed to bring a Class B device to market (persona P1)">
+    <bpmndi:BPMNPlane id="plane_as_is" bpmnElement="collab_as_is">
+      <bpmndi:BPMNShape id="pool_applicant_di" bpmnElement="pool_applicant" isHorizontal="true"><dc:Bounds x="20" y="20" width="3430" height="540"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pool_share_di" bpmnElement="pool_share" isHorizontal="true"><dc:Bounds x="20" y="600" width="3430" height="60"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_re_di" bpmnElement="lane_re" isHorizontal="true"><dc:Bounds x="50" y="20" width="3400" height="330"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_ca_di" bpmnElement="lane_ca" isHorizontal="true"><dc:Bounds x="50" y="350" width="3400" height="210"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="112" y="112" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_overview_di" bpmnElement="t_overview"><dc:Bounds x="230" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_route_btn_di" bpmnElement="t_route_btn"><dc:Bounds x="390" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_checker_di" bpmnElement="t_checker"><dc:Bounds x="550" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_table_di" bpmnElement="t_table"><dc:Bounds x="710" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_guide_di" bpmnElement="t_guide"><dc:Bounds x="870" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_agree_di" bpmnElement="g_agree" isMarkerVisible="true"><dc:Bounds x="1065" y="105" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_stricter_di" bpmnElement="t_stricter"><dc:Bounds x="1190" y="210" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_agree_m_di" bpmnElement="g_agree_m" isMarkerVisible="true"><dc:Bounds x="1385" y="105" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_docs_di" bpmnElement="t_docs"><dc:Bounds x="1510" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_fees_di" bpmnElement="t_fees"><dc:Bounds x="1670" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_licences_di" bpmnElement="t_licences"><dc:Bounds x="1830" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_qms_di" bpmnElement="t_qms"><dc:Bounds x="1990" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_lic_fee_di" bpmnElement="t_lic_fee"><dc:Bounds x="2150" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_access_di" bpmnElement="t_access"><dc:Bounds x="2310" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p_split_di" bpmnElement="p_split"><dc:Bounds x="2505" y="105" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_prepare_di" bpmnElement="t_prepare"><dc:Bounds x="2630" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p_join_di" bpmnElement="p_join"><dc:Bounds x="2825" y="105" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_submit_di" bpmnElement="t_submit"><dc:Bounds x="2950" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_di" bpmnElement="end"><dc:Bounds x="3152" y="112" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_grant_di" bpmnElement="t_grant"><dc:Bounds x="2630" y="420" width="120" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a1_di" bpmnElement="a1"><dc:Bounds x="440" y="28" width="140" height="40"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a2_di" bpmnElement="a2"><dc:Bounds x="600" y="28" width="140" height="40"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a3_di" bpmnElement="a3"><dc:Bounds x="760" y="28" width="140" height="40"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a4_di" bpmnElement="a4"><dc:Bounds x="1080" y="43" width="140" height="40"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a5_di" bpmnElement="a5"><dc:Bounds x="1720" y="28" width="140" height="40"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a6_di" bpmnElement="a6"><dc:Bounds x="2040" y="28" width="140" height="40"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a7_di" bpmnElement="a7"><dc:Bounds x="2360" y="28" width="140" height="40"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="148" y="130"/>
+        <di:waypoint x="230" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="350" y="130"/>
+        <di:waypoint x="390" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="510" y="130"/>
+        <di:waypoint x="550" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="670" y="130"/>
+        <di:waypoint x="710" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="830" y="130"/>
+        <di:waypoint x="870" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="990" y="130"/>
+        <di:waypoint x="1065" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="1115" y="130"/>
+        <di:waypoint x="1385" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="1090" y="155"/>
+        <di:waypoint x="1090" y="250"/>
+        <di:waypoint x="1190" y="250"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="1310" y="250"/>
+        <di:waypoint x="1410" y="250"/>
+        <di:waypoint x="1410" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="1435" y="130"/>
+        <di:waypoint x="1510" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1630" y="130"/>
+        <di:waypoint x="1670" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="1790" y="130"/>
+        <di:waypoint x="1830" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="1950" y="130"/>
+        <di:waypoint x="1990" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="2110" y="130"/>
+        <di:waypoint x="2150" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <di:waypoint x="2270" y="130"/>
+        <di:waypoint x="2310" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="2430" y="130"/>
+        <di:waypoint x="2505" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
+        <di:waypoint x="2555" y="130"/>
+        <di:waypoint x="2630" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
+        <di:waypoint x="2530" y="155"/>
+        <di:waypoint x="2530" y="460"/>
+        <di:waypoint x="2630" y="460"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f19_di" bpmnElement="f19">
+        <di:waypoint x="2750" y="130"/>
+        <di:waypoint x="2825" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f20_di" bpmnElement="f20">
+        <di:waypoint x="2750" y="460"/>
+        <di:waypoint x="2850" y="460"/>
+        <di:waypoint x="2850" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f21_di" bpmnElement="f21">
+        <di:waypoint x="2875" y="130"/>
+        <di:waypoint x="2950" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f22_di" bpmnElement="f22">
+        <di:waypoint x="3070" y="130"/>
+        <di:waypoint x="3152" y="130"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m1_di" bpmnElement="m1">
+        <di:waypoint x="3010" y="170"/>
+        <di:waypoint x="3010" y="600"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a1_di" bpmnElement="as_a1">
+        <di:waypoint x="440" y="68"/>
+        <di:waypoint x="440" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a2_di" bpmnElement="as_a2">
+        <di:waypoint x="600" y="68"/>
+        <di:waypoint x="600" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a3_di" bpmnElement="as_a3">
+        <di:waypoint x="760" y="68"/>
+        <di:waypoint x="760" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a4_di" bpmnElement="as_a4">
+        <di:waypoint x="1080" y="83"/>
+        <di:waypoint x="1080" y="105"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a5_di" bpmnElement="as_a5">
+        <di:waypoint x="1720" y="68"/>
+        <di:waypoint x="1720" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a6_di" bpmnElement="as_a6">
+        <di:waypoint x="2040" y="68"/>
+        <di:waypoint x="2040" y="90"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a7_di" bpmnElement="as_a7">
+        <di:waypoint x="2360" y="68"/>
+        <di:waypoint x="2360" y="90"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

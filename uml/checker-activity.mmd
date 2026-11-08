@@ -1,0 +1,24 @@
+flowchart TD
+    start((" ")) --> q1[Choose activities]
+    q1 --> q2[Say whether the company is ACRA-registered]
+    q2 --> q3[Choose risk class]
+    q3 --> d1{Class known and the company supplies the device?}
+    d1 -- "No: class A, unsure, retail or re-export only" --> assess
+    d1 -- Yes --> q4[Special categories, filtered by class]
+    q4 --> q5[Reference-agency approvals]
+    q5 --> d2{EU and TGA ticked and class C or D?}
+    d2 -- Yes --> q6[Ask whether approvals came via the MRA]
+    d2 -- No --> d3
+    q6 --> d3{At least one qualifying approval?}
+    d3 -- No --> assess
+    d3 -- Yes --> q7[Marketing history, safety and rejection questions that apply]
+    q7 --> assess[Assess answers against transcribed rules]
+    assess --> fork[[Fork]]
+    fork --> r1[Licences and QMS evidence]
+    fork --> r2[Fastest eligible route and documents]
+    fork --> r3[Warnings: conflicting pages, forfeiture, payment]
+    r1 --> join[[Join]]
+    r2 --> join
+    r3 --> join
+    join --> show[Show one-page result with first-year fee total]
+    show --> stop(((" ")))

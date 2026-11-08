@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: pip install -r requirements.txt
+      - run: npm ci
+      - run: python -m playwright install --with-deps chromium
+      - name: Backlog schema, INVEST lint and Gherkin parse
+        run: python tools/lint_backlog.py
+      - name: BPMN 2.0 XSD validation and model lint
+        run: python tools/validate_bpmn.py
+      - name: BPMN files match their generator
+        run: python tools/build_bpmn.py --check
+      - name: bpmn-js import and Mermaid parse
+        run: python tools/render_diagrams.py --check
+      - name: Generated artefacts up to date
+        run: python tools/generate.py --check
+      - name: README numbers match metrics.json
+        run: python tools/check_readme.py
+      - name: Test harness can fail
+        run: python tools/check_harness.py
+      - name: Executable acceptance criteria against the prototype
+        run: python -m pytest -v
+
+  mutation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: pip install -r requirements.txt
+      - run: npm ci
+      - run: python -m playwright install --with-deps chromium
+      - name: Every planted defect must be caught
+        run: python tools/mutate.py

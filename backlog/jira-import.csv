@@ -1,0 +1,308 @@
+Issue Id,Parent Id,Issue Type,Summary,Description,Priority,Story Points,Labels,Fix Version
+1,,Epic,E1 Tell me what applies,"Replace nine interpretive decisions with factual questions the applicant can answer.
+
+Outcome measure: Interpretive decisions for P1 fall from 9 to 0 (task model); confirmed in usability test task 1.",,,hsa-checker,
+2,,Epic,E2 Show my answer on one page,"Licences, route, fees, documents and access steps in one result.
+
+Outcome measure: Page loads for P1 fall from 19 to 2 (task model); 4 of 5 test participants name the route and total fee correctly.",,,hsa-checker,
+3,,Epic,E3 Let me trust the answer,"Show sources, as-at date and where HSA's own pages disagree, before a costly choice.
+
+Outcome measure: No test participant picks an immediate route the rules exclude.",,,hsa-checker,
+4,,Epic,E4 Help me act on it,"Take the answer to colleagues and into the application.
+
+Outcome measure: Participants can hand a checklist to a colleague without re-reading guidance pages.",,,hsa-checker,
+5,,Epic,E5 Keep the rules right,"One maintained source for route conditions and no broken entry points.
+
+Outcome measure: Zero broken links to the checker in the scheduled link audit; conditions identical across rendered pages.",,,hsa-checker,
+6,,Epic,E6 Report an adverse event online,"Dealers and users file reports with the right deadline, coding and an acknowledgement.
+
+Outcome measure: Initial-report KLM time below the form's own 15-minute estimate; every submission gets a reference number on screen.",,,hsa-checker,
+100,5,Story,S-01 Reach the checker from every HSA entry point,"As P1, I want the ""Check device's route"" button and every self-help result link to open a working checker, so that I am not sent to google.com or a 404 page at the moment I need the answer.
+
+Acceptance scenarios (features/):
+* The ""Check device's route"" button opens the checker
+* Old checker addresses redirect instead of returning 404
+
+Estimate rationale: Content change on two pages plus redirects for two dead URLs; more places than S-08 but no logic.
+WSJF 17.00 = (13+13+8)/2
+Depends on: none",Highest,2,hsa-checker must,R1
+101,2,Story,S-17 Learn how to get access to SHARE,"As P1, I want the Corppass steps for SHARE access in the result, so that my company's Corppass set-up does not block me after I have prepared everything.
+
+Acceptance scenarios (features/):
+* Class B importer and wholesaler with one FDA clearance (persona P1) (automated)
+
+Estimate rationale: Static text block, same as S-08.
+WSJF 15.00 = (5+5+5)/1
+Depends on: none",Highest,1,hsa-checker must,R1
+102,1,Story,S-04 Give my device's risk class or be sent to HSA's classification tools,"As P1, I want to pick the risk class, or say I don't know, so that I either get the route for my class or know to classify the device first.
+
+Acceptance scenarios (features/):
+* Not knowing the risk class blocks the route and points to HSA's tools (automated)
+
+Estimate rationale: Same size as S-14: one question, one blocker message, two outbound links.
+WSJF 8.00 = (8+8+8)/3
+Depends on: none",Highest,3,hsa-checker must,R1
+103,5,Story,S-27 Get alerted to broken links on guidance pages,"As CO, I want a scheduled link check that alerts me when a link fails, so that dead ends like the 404 checker are fixed within days.
+
+Acceptance scenarios (features/):
+* A broken link raises an alert within one day
+* Redirects that end on a working page are not reported
+
+Estimate rationale: Same as S-14: crawler config, schedule and an alert channel.
+WSJF 7.00 = (5+8+8)/3
+Depends on: none",Highest,3,hsa-checker must,R1
+104,1,Story,S-07 Be told what to fix when I miss an answer,"As P1, I want an error message next to the question when I continue without choosing, so that I can correct it without guessing.
+
+Acceptance scenarios (features/):
+* Continuing without an answer explains what to fix (automated)
+* A single-choice question asks for one option (automated)
+
+Estimate rationale: S-08 plus an announced error state and focus handling.
+WSJF 6.50 = (5+3+5)/2
+Depends on: none",Highest,2,hsa-checker must,R1
+105,1,Story,S-10 Complete the checker with the keyboard alone,"As P1, I want focus to move to each new question and every control to work with Tab, Space and Enter, so that I can use the checker without a mouse or with a screen reader.
+
+Acceptance scenarios (features/):
+* Completing the checker with the keyboard only (automated)
+* A screen reader announces each new question and the error
+
+Estimate rationale: Like S-14 in size: focus management across two screen types plus manual screen-reader checks.
+WSJF 6.00 = (5+5+8)/3
+Depends on: S-07",Highest,3,hsa-checker must,R1
+106,1,Story,S-03 Get my dealer's licences from what my company will do,"As P1, I want to tick the activities my company will carry out with the device, so that I am told which dealer's licences I need without interpreting licence prose.
+
+Acceptance scenarios (features/):
+* Class B importer and wholesaler with one FDA clearance (persona P1) (automated)
+* Test participants understand the activity options
+
+Estimate rationale: Like S-14 it adds a result block, but also a multi-select question and five activity rules with exceptions (retail, re-export, own manufacture).
+WSJF 5.20 = (13+8+5)/5
+Depends on: none",Highest,5,hsa-checker must,R1
+107,1,Story,S-05 Answer only the questions that matter to my case,"As P1, I want questions about approvals, history and safety to appear only when they can change my answer, so that I finish quickly and am not asked things that do not apply.
+
+Acceptance scenarios (features/):
+* A Class A importer answers only three questions (automated)
+
+Estimate rationale: Bigger than S-14: show-conditions for six questions interact with class and approval count.
+WSJF 3.20 = (8+5+3)/5
+Depends on: S-04",Highest,5,hsa-checker must,R1
+108,2,Story,S-11 See the fastest Class B registration route I qualify for,"As P1, I want the checker to work out the route from my approvals, marketing history, safety record and rejections, so that I do not have to interpret the route table against my device.
+
+Acceptance scenarios (features/):
+* Class B importer and wholesaler with one FDA clearance (persona P1) (automated)
+* For Class B, EU and TGA approvals count as one (automated)
+
+Estimate rationale: Anchor story for 8 points.
+WSJF 5.12 = (20+8+13)/8
+Depends on: S-04, S-05",Highest,8,hsa-checker must,R1
+109,3,Story,S-19 Be warned of forfeiture before choosing an immediate route,"As P1, I want the consequence of an eligibility error shown next to an immediate route, so that I check every condition before I commit.
+
+Acceptance scenarios (features/):
+* P1's immediate route carries the forfeiture warning but no conflict warning (automated)
+* No forfeiture warning when no immediate route is recommended (automated)
+
+Estimate rationale: S-08 plus class-specific wording (forfeit for B, non-refund for C).
+WSJF 13.00 = (8+5+13)/2
+Depends on: S-11",Highest,2,hsa-checker must,R1
+110,3,Story,S-18 Be told where HSA's own pages disagree,"As P1, I want a warning when the overview and the route guide state a condition differently, with the stricter reading applied, so that I do not rely on the more permissive page and lose my fees.
+
+Acceptance scenarios (features/):
+* Conflicting HSA pages are flagged for IBR Condition 2 (automated)
+* P1's immediate route carries the forfeiture warning but no conflict warning (automated)
+
+Estimate rationale: Same as S-14: per-route flags and one warning block.
+WSJF 8.67 = (8+5+13)/3
+Depends on: S-11",Highest,3,hsa-checker must,R1
+111,2,Story,S-14 See fees as application plus evaluation with a first-year total,"As P1, I want the route's application and evaluation fees and an indicative total including licences, so that I can budget without adding figures from three tables.
+
+Acceptance scenarios (features/):
+* Class B importer and wholesaler with one FDA clearance (persona P1) (automated)
+* A finance colleague can reproduce the total from HSA's fees page
+
+Estimate rationale: Anchor story for 3 points.
+WSJF 5.33 = (8+5+3)/3
+Depends on: S-03, S-11",Highest,3,hsa-checker must,R1
+112,2,Story,S-15 See the document checklist for my route,"As P1, I want a checklist of the documents my recommended route needs, so that I can start preparing without opening a generic guidance index.
+
+Acceptance scenarios (features/):
+* Class B importer and wholesaler with one FDA clearance (persona P1) (automated)
+* A regulatory specialist confirms the document checklist matches the route guide
+
+Estimate rationale: Same as S-14: one block, lists already transcribed.
+WSJF 5.33 = (8+5+3)/3
+Depends on: S-11",Highest,3,hsa-checker must,R1
+113,1,Story,S-09 Go back and change an answer,"As P1, I want a Back button that keeps my earlier answers selected, so that I can correct one answer without starting again.
+
+Acceptance scenarios (features/):
+* Going back keeps my earlier answer (automated)
+* Changing answers from the result starts again at the first question (automated)
+
+Estimate rationale: Same as S-14: state handling plus discarding answers to questions no longer shown.
+WSJF 4.33 = (5+3+5)/3
+Depends on: S-05",Highest,3,hsa-checker must,R1
+114,3,Story,S-02 See what the checker covers and its as-at date before I start,"As P1, I want a notice saying the tool is independent, what it does not cover and the date its rules were read, so that I know how far to rely on the answer.
+
+Acceptance scenarios (features/):
+* The tool says what it is and when its rules were read (automated)
+
+Estimate rationale: Static content plus one injected date, same size as S-08.
+WSJF 10.00 = (3+2+5)/1
+Depends on: none",High,1,hsa-checker should,R2
+115,1,Story,"S-08 Choose ""None of these"" without contradicting my other answers","As P2, I want the ""None of these"" option to clear the agencies I ticked, and an agency to clear ""None of these"", so that my answer cannot say both.
+
+Acceptance scenarios (features/):
+* ""None of these"" and an agency cannot both be ticked (automated)
+
+Estimate rationale: Anchor story for 1 point.
+WSJF 7.00 = (3+1+3)/1
+Depends on: none",High,1,hsa-checker should,R2
+116,3,Story,S-20 See the HSA source behind every result block,"As P1, I want each block to link to the HSA page it was transcribed from, opening in a new tab, so that I can check the rule myself.
+
+Acceptance scenarios (features/):
+* Every source link opens the HSA page in a new tab (automated)
+
+Estimate rationale: S-08 plus a source registry.
+WSJF 6.00 = (5+2+5)/2
+Depends on: S-11",High,2,hsa-checker should,R2
+117,1,Story,S-06 See an honest progress count,"As P1, I want the counter to say ""of up to N"" when later questions depend on my answers, so that I am not told there are more questions than I will see.
+
+Acceptance scenarios (features/):
+* The progress counter never overstates the number of questions (automated)
+* The first question shows an upper bound, not a fixed total (automated)
+
+Estimate rationale: One display rule on existing state, same as S-08.
+WSJF 5.00 = (2+1+2)/1
+Depends on: S-05",High,1,hsa-checker should,R2
+118,2,Story,S-16 See which quality system evidence is accepted,"As P1, I want the QMS evidence for each licence as a ""one of these"" list, so that I know a single certificate is enough.
+
+Acceptance scenarios (features/):
+* Quality system evidence is a choice of one, with a Class A declaration (automated)
+
+Estimate rationale: S-08 plus class-dependent variants for Class A and re-export.
+WSJF 5.00 = (5+2+3)/2
+Depends on: S-03",High,2,hsa-checker should,R2
+119,4,Story,S-22 Print or save my answer as a PDF,"As P1, I want a print button on the result, so that I can file the answer with the application work.
+
+Acceptance scenarios (features/):
+* The answer can be printed or saved as PDF (automated)
+
+Estimate rationale: Browser print plus a print stylesheet.
+WSJF 5.00 = (3+1+1)/1
+Depends on: S-11",High,1,hsa-checker should,R2
+120,2,Story,"S-12 See my Class C route, including the EU-Australia MRA rule","As P2, I want to be asked whether my EU and TGA approvals came via the MRA only when that matters, so that my approvals are counted the way the Class C guide says.
+
+Acceptance scenarios (features/):
+* Class C approvals granted via the EU-Australia MRA (persona P2) (automated)
+
+Estimate rationale: Reuses S-11's structure; fewer new conditions but one new question.
+WSJF 3.80 = (8+3+8)/5
+Depends on: S-11",High,5,hsa-checker should,R2
+121,2,Story,S-21 Retailers and re-exporters see what applies to them,"As P1, I want retail-only and re-export-only companies to get their own short answer, so that they are not shown a registration route they do not need.
+
+Acceptance scenarios (features/):
+* A retailer needs no dealer's licence and no registration (automated)
+* Import solely for re-export uses the Special Access Route (automated)
+
+Estimate rationale: Same as S-14: two alternative result variants.
+WSJF 3.33 = (5+2+3)/3
+Depends on: S-03",High,3,hsa-checker should,R2
+122,2,Story,"S-13 See my Class D route, including drug-device and excluded categories","As P1, I want Class D special categories to change the route and fees, so that I get the right route for high-risk devices.
+
+Acceptance scenarios (features/):
+* Class D device with no reference approvals goes to the full route (automated)
+
+Estimate rationale: Smaller than S-11: three route variants, separate drug-device fee table.
+WSJF 3.00 = (8+2+5)/5
+Depends on: S-11",High,5,hsa-checker should,R2
+123,5,Story,S-26 Maintain route conditions in one table,"As CO, I want route conditions held once and rendered into the overview, the guides and the checker, so that the pages cannot disagree again.
+
+Acceptance scenarios (features/):
+* One edit to a route condition updates every page that shows it
+* A page cannot publish a condition that is not in the table
+
+Estimate rationale: Same as S-11: content model plus rendering into existing pages.
+WSJF 3.00 = (8+3+13)/8
+Depends on: S-18",High,8,hsa-checker should,R2
+124,5,Story,S-28 Test rule changes before they are published,"As CO, I want a rule change to run the checker's acceptance tests before it goes live, so that an edit cannot silently change someone's route.
+
+Acceptance scenarios (features/):
+* A rule change that alters a persona's route is held for review
+
+Estimate rationale: Bigger than S-14: pipeline wiring and reviewer workflow.
+WSJF 3.00 = (5+2+8)/5
+Depends on: S-26",High,5,hsa-checker should,R2
+125,4,Story,S-23 Copy my answer as text for a colleague,"As P1, I want to copy the whole answer as plain text, so that I can paste it into an email or ticket.
+
+Acceptance scenarios (features/):
+* The answer can be copied as text for a colleague (automated)
+
+Estimate rationale: S-08 plus a plain-text renderer that must stay in step with the page.
+WSJF 2.50 = (3+1+1)/2
+Depends on: S-11",Medium,2,hsa-checker could,R2
+126,6,Story,"S-33 Answer the consent question with Yes or No, not both","As P4, I want the consent question to accept a single answer, so that my consent is unambiguous.
+
+Acceptance scenarios (features/):
+* Consent accepts only one answer
+
+Estimate rationale: Field type change, same as S-08.
+WSJF 10.00 = (3+2+5)/1
+Depends on: none",High,1,hsa-checker should,R3
+127,6,Story,S-32 Report as a clinic or home user without picking a hospital,"As P4, I want the institution field to accept a clinic or ""not applicable"", so that I can submit a report that fits my setting.
+
+Acceptance scenarios (features/):
+* A clinic nurse reports without choosing a hospital
+
+Estimate rationale: One field option, same as S-08.
+WSJF 8.00 = (3+2+3)/1
+Depends on: none",High,1,hsa-checker should,R3
+128,6,Story,S-29 File an initial mandatory report online and get a reference number,"As P3, I want an online form instead of emailing a Word file, so that I get an acknowledgement and a reference number at submission.
+
+Acceptance scenarios (features/):
+* Submitting an initial report returns a reference number on screen
+* Attachments are not limited by an email size cap
+* A missing required field is named before submission
+
+Estimate rationale: Like S-11 in size: 49 labelled fields and attachments, though rules are simpler.
+WSJF 3.62 = (13+8+8)/8
+Depends on: none",High,8,hsa-checker should,R3
+129,6,Story,S-30 See which reporting deadline applies from the event category,"As P3, I want the deadline (48 hours, 10 or 30 days) shown when I choose the event category, so that I file on time.
+
+Acceptance scenarios (features/):
+* The deadline follows from the event category
+
+Estimate rationale: Same as S-14: one mapping and one message.
+WSJF 8.00 = (8+8+8)/3
+Depends on: S-29",High,3,hsa-checker should,R3
+130,6,Story,S-34 Be sent to the right report form from the landing page,"As P3, I want the landing page to ask whether I am a dealer or a user before showing a form, so that dealers do not file mandatory reports on the users' form.
+
+Acceptance scenarios (features/):
+* The landing page sends each reporter to the right form
+
+Estimate rationale: S-08 plus one routing question.
+WSJF 6.50 = (5+3+5)/2
+Depends on: S-29",High,2,hsa-checker should,R3
+131,6,Story,S-31 Look up IMDRF codes inside the form,"As P3, I want to search IMDRF terms from the form, so that I do not switch to another website mid-report.
+
+Acceptance scenarios (features/):
+* Finding an IMDRF code without leaving the form
+
+Estimate rationale: Bigger than S-14: code list import, search and licence check of the code list.
+WSJF 2.00 = (5+2+3)/5
+Depends on: S-29",Medium,5,hsa-checker could,R3
+132,4,Story,S-24 Save my answers and continue later,"As P1, I want a link that restores my answers, so that I can check a fact with a colleague and come back.
+
+Acceptance scenarios (features/):
+* A saved link restores my answers
+* A saved link made under older rules says so
+
+Estimate rationale: Bigger than S-14: state encoding, versioning when rules change, privacy review.
+WSJF 1.20 = (3+1+2)/5
+Depends on: S-05",Medium,5,hsa-checker could,R3
+133,4,Story,S-25 Pre-fill my SHARE application from the answer,"As P1, I want the result to start my SHARE licence and registration applications with the facts I gave, so that I do not re-enter them.
+
+Acceptance scenarios (features/):
+* Starting a SHARE application from the result
+
+Estimate rationale: Larger than S-11: integration with a system behind Corppass that this project cannot see. Too big and too uncertain; must be split after discovery.
+WSJF 1.38 = (13+2+3)/13
+Depends on: S-15, S-17",Lowest,13,hsa-checker wont,

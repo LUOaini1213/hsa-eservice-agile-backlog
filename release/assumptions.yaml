@@ -1,0 +1,11 @@
+# Forecast assumptions. These are planning assumptions, not measurements:
+# no sprint has been run and there is no team. Replace them with the team's
+# observed velocity after three sprints and re-run tools/generate.py.
+sprint_length_weeks: 2
+velocity_points_per_sprint:
+  low: 8       # new team, first sprints, unfamiliar regulatory domain
+  likely: 11
+  high: 14     # settled team; prototype rules reused
+assumed_team: "Assumed for the forecast only: a product owner, a business analyst, two developers and a tester."
+sprint_zero: "Sprint 0 (inception workshop, environments, Definition of Done) is not counted in the forecast."
+scope_change: "The forecast assumes no scope is added. Backlog growth of 10-20% per release is common; the burn-up's scope line should be updated when it happens."

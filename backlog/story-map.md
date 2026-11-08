@@ -1,0 +1,19 @@
+# User story map
+
+Generated from `backlog/stories.yaml` by `tools/generate.py`; do not edit by hand.
+
+Read left to right for the user's journey (backbone), top to bottom for priority. Each row below the backbone is a release; a release is a thin slice across the whole journey, not a finished column. Stories marked with a check mark are built in the prototype and have executable acceptance tests.
+
+| Release | Start | Describe my business and device | See what applies | Check I can trust it | Act on it | Keep the rules right | Report an adverse event |
+|---|---|---|---|---|---|---|---|
+| *Steps* | *Reach the checker*<br>*Understand what it covers* | *Activities*<br>*Risk class*<br>*Approvals and history*<br>*Correct my answers* | *Licences*<br>*Registration route*<br>*Fees*<br>*Documents*<br>*Access* | *Sources*<br>*Conflicting pages*<br>*Irreversible choices* | *Keep the answer*<br>*Continue later*<br>*Apply* | *Maintain rules*<br>*Monitor links* | *Choose the right form*<br>*Fill in the report*<br>*Submit and track* |
+| **R1** MVP: one-page answer for Class B market entry | S-01 Reach the checker from every HSA entry point (2) | S-04 Give my device's risk class or be sent to HSA's classification tools (3) ✓<br>S-07 Be told what to fix when I miss an answer (2) ✓<br>S-10 Complete the checker with the keyboard alone (3) ✓<br>S-03 Get my dealer's licences from what my company will do (5) ✓<br>S-05 Answer only the questions that matter to my case (5) ✓<br>S-09 Go back and change an answer (3) ✓ | S-17 Learn how to get access to SHARE (1) ✓<br>S-11 See the fastest Class B registration route I qualify for (8) ✓<br>S-14 See fees as application plus evaluation with a first-year total (3) ✓<br>S-15 See the document checklist for my route (3) ✓ | S-19 Be warned of forfeiture before choosing an immediate route (2) ✓<br>S-18 Be told where HSA's own pages disagree (3) ✓ |   | S-27 Get alerted to broken links on guidance pages (3) |   |
+| **R2** All risk classes, trust and take-away | S-02 See what the checker covers and its as-at date before I start (1) ✓ | S-08 Choose "None of these" without contradicting my other answers (1) ✓<br>S-06 See an honest progress count (1) ✓ | S-16 See which quality system evidence is accepted (2) ✓<br>S-12 See my Class C route, including the EU-Australia MRA rule (5) ✓<br>S-21 Retailers and re-exporters see what applies to them (3) ✓<br>S-13 See my Class D route, including drug-device and excluded categories (5) ✓ | S-20 See the HSA source behind every result block (2) ✓ | S-22 Print or save my answer as a PDF (1) ✓<br>S-23 Copy my answer as text for a colleague (2) ✓ | S-26 Maintain route conditions in one table (8)<br>S-28 Test rule changes before they are published (5) |   |
+| **R3** Adverse event reporting online |   |   |   |   | S-24 Save my answers and continue later (5) |   | S-33 Answer the consent question with Yes or No, not both (1)<br>S-32 Report as a clinic or home user without picking a hospital (1)<br>S-29 File an initial mandatory report online and get a reference number (8)<br>S-30 See which reporting deadline applies from the event category (3)<br>S-34 Be sent to the right report form from the landing page (2)<br>S-31 Look up IMDRF codes inside the form (5) |
+| **Won't (this time)** |   |   |   |   | S-25 Pre-fill my SHARE application from the answer (13) |   |   |
+
+Numbers in brackets are story points. Release goals:
+
+- **R1 MVP: one-page answer for Class B market entry.** P1 can find licences, route, fees, documents and access steps on one page, with the risky immediate-route choice guarded.
+- **R2 All risk classes, trust and take-away.** Every class B-D and non-supplying company gets a cited, printable answer, and the rules have one maintained source.
+- **R3 Adverse event reporting online.** Dealers file mandatory reports through a tracked online form instead of an emailed Word file.

@@ -1,0 +1,32 @@
+sequenceDiagram
+    autonumber
+    actor P1 as Regulatory executive (P1)
+    participant UI as Checker page (app.js)
+    participant R as Rules module (rules.js)
+    P1->>UI: Open the checker
+    UI->>R: visibleQuestions({})
+    R-->>UI: 3 questions so far, upper bound 9
+    UI-->>P1: "Question 1 of up to 9", focus on heading
+    loop Until no visible question remains
+        P1->>UI: Choose option(s), press Continue
+        alt Nothing chosen
+            UI-->>P1: Error with role=alert, focus on first option
+        else Answer given
+            UI->>UI: Store the answer
+            UI->>R: visibleQuestions(answers)
+            R-->>UI: Questions that apply to these answers
+            UI->>UI: Discard answers to questions no longer shown
+            UI-->>P1: Next question
+        end
+    end
+    UI->>R: assess(answers)
+    R->>R: licencesNeeded, eligibleRoutes, documentsFor
+    R-->>UI: Blockers, licences, route, documents, access, warnings
+    UI->>R: indicativeFees(result)
+    R-->>UI: First-year total
+    UI-->>P1: One-page result, focus on result heading
+    opt Keep the answer
+        P1->>UI: Print, or Copy as text
+        UI->>R: resultText(result)
+        R-->>UI: Plain text for the clipboard
+    end

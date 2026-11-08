@@ -1,0 +1,934 @@
+# Product backlog for the device market-entry checker and a follow-on
+# adverse-event reporting increment.
+#
+# Planning artefact only. Personas come from the independent UX review
+# (LUOaini1213/hsa-eservice-ux-review, commit e55ecbc); internal roles marked
+# "assumed" are proto-personas that have not been validated with anyone.
+# Priorities, WSJF scores and estimates are the author's assumptions, written to
+# be re-scored with a product owner and team in the inception workshop
+# (discovery/04-inception-workshop-plan.md). No sprint has been run.
+#
+# Validated by schemas/stories.schema.json and tools/lint_backlog.py.
+
+meta:
+  product: Device market-entry checker
+  as_at: "2026-11-06"
+  source_review_commit: e55ecbcc32ec5d9fcc6ff3e49ae9e6b94c9f8390
+  estimate_scale: [1, 2, 3, 5, 8, 13]
+  wsjf_scale: [1, 2, 3, 5, 8, 13, 20]
+  wsjf_formula: "(business_value + time_criticality + risk_reduction) / job_size, job_size = story points"
+
+personas:
+  - id: P1
+    name: Regulatory executive at a distributor (Class B importer and wholesaler)
+    source: review persona P1
+  - id: P2
+    name: Regulatory executive importing a Class C device with MRA-based EU and TGA approvals
+    source: review persona P2
+  - id: P3
+    name: Regulatory executive at a licensed importer filing a mandatory adverse event report
+    source: review persona P3
+  - id: P4
+    name: Nurse at a GP clinic reporting a device problem
+    source: review persona P4
+  - id: CO
+    name: Content owner who maintains regulatory guidance pages (assumed role, not validated)
+    source: assumed proto-persona
+
+releases:
+  - id: R1
+    name: "MVP: one-page answer for Class B market entry"
+    goal: P1 can find licences, route, fees, documents and access steps on one page, with the risky immediate-route choice guarded.
+  - id: R2
+    name: All risk classes, trust and take-away
+    goal: Every class B-D and non-supplying company gets a cited, printable answer, and the rules have one maintained source.
+  - id: R3
+    name: Adverse event reporting online
+    goal: Dealers file mandatory reports through a tracked online form instead of an emailed Word file.
+
+estimation:
+  method: Relative sizing in story points (modified Fibonacci), compared with three anchor stories. Points express effort, complexity and uncertainty together, not hours.
+  anchors:
+    - story: S-08
+      points: 1
+      why: One UI behaviour on an existing question, no rule change, one test.
+    - story: S-14
+      points: 3
+      why: One new result block that combines two existing rule outputs and needs formatted numbers.
+    - story: S-11
+      points: 8
+      why: A rule set with several conditions, conflicting sources and a costly failure mode, plus result content.
+
+epics:
+  - id: E1
+    name: Tell me what applies
+    goal: Replace nine interpretive decisions with factual questions the applicant can answer.
+    outcome_measure: Interpretive decisions for P1 fall from 9 to 0 (task model); confirmed in usability test task 1.
+    issues: [A-06, A-11]
+  - id: E2
+    name: Show my answer on one page
+    goal: Licences, route, fees, documents and access steps in one result.
+    outcome_measure: Page loads for P1 fall from 19 to 2 (task model); 4 of 5 test participants name the route and total fee correctly.
+    issues: [A-06, A-08, A-09]
+  - id: E3
+    name: Let me trust the answer
+    goal: Show sources, as-at date and where HSA's own pages disagree, before a costly choice.
+    outcome_measure: No test participant picks an immediate route the rules exclude.
+    issues: [A-03, A-04]
+  - id: E4
+    name: Help me act on it
+    goal: Take the answer to colleagues and into the application.
+    outcome_measure: Participants can hand a checklist to a colleague without re-reading guidance pages.
+    issues: [A-06]
+  - id: E5
+    name: Keep the rules right
+    goal: One maintained source for route conditions and no broken entry points.
+    outcome_measure: Zero broken links to the checker in the scheduled link audit; conditions identical across rendered pages.
+    issues: [A-01, A-02, A-03]
+  - id: E6
+    name: Report an adverse event online
+    goal: Dealers and users file reports with the right deadline, coding and an acknowledgement.
+    outcome_measure: Initial-report KLM time below the form's own 15-minute estimate; every submission gets a reference number on screen.
+    issues: [B-01, B-02, B-03, B-04, B-06, B-07, B-08]
+
+story_map:
+  # Backbone: user activities, left to right, with the steps under each.
+  - activity: Start
+    steps: [Reach the checker, Understand what it covers]
+  - activity: Describe my business and device
+    steps: [Activities, Risk class, Approvals and history, Correct my answers]
+  - activity: See what applies
+    steps: [Licences, Registration route, Fees, Documents, Access]
+  - activity: Check I can trust it
+    steps: [Sources, Conflicting pages, Irreversible choices]
+  - activity: Act on it
+    steps: [Keep the answer, Continue later, Apply]
+  - activity: Keep the rules right
+    steps: [Maintain rules, Monitor links]
+  - activity: Report an adverse event
+    steps: [Choose the right form, Fill in the report, Submit and track]
+
+stories:
+  - id: S-01
+    epic: E5
+    title: Reach the checker from every HSA entry point
+    as_a: P1
+    i_want: the "Check device's route" button and every self-help result link to open a working checker
+    so_that: I am not sent to google.com or a 404 page at the moment I need the answer
+    map: {activity: Start, step: Reach the checker}
+    issues: [A-01, A-02]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: false
+    depends_on: []
+    estimate: {points: 2, relative_to: S-08, rationale: "Content change on two pages plus redirects for two dead URLs; more places than S-08 but no logic."}
+    wsjf: {business_value: 13, time_criticality: 13, risk_reduction: 8, score: 17.0}
+    wsjf_rationale: Every self-help journey currently ends in a 404 (A-02), so the fix is valuable before anything else ships.
+    invest:
+      independent: {ok: true, note: "Redirects can point to the Registration overview until the checker is live."}
+      negotiable: {ok: true, note: "Redirect target and wording of the 404 page are open to discussion."}
+      valuable: {ok: true, note: "Removes the two dead ends in the As-Is model."}
+      estimable: {ok: true, note: "Six known failing links from the link audit."}
+      small: {ok: true, note: "Fits well inside one sprint."}
+      testable: {ok: true, note: "Link audit returns zero failures for the checker URLs."}
+
+  - id: S-02
+    epic: E3
+    title: See what the checker covers and its as-at date before I start
+    as_a: P1
+    i_want: a notice saying the tool is independent, what it does not cover and the date its rules were read
+    so_that: I know how far to rely on the answer
+    map: {activity: Start, step: Understand what it covers}
+    issues: [A-18]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: true
+    depends_on: []
+    estimate: {points: 1, relative_to: S-08, rationale: "Static content plus one injected date, same size as S-08."}
+    wsjf: {business_value: 3, time_criticality: 2, risk_reduction: 5, score: 10.0}
+    wsjf_rationale: Cheap and lowers the risk of the answer being read as regulatory advice.
+    invest:
+      independent: {ok: true, note: "No dependencies."}
+      negotiable: {ok: true, note: "Exact wording to agree with the content owner."}
+      valuable: {ok: true, note: "Sets expectations and avoids over-reliance."}
+      estimable: {ok: true, note: "Text block of known length."}
+      small: {ok: true, note: "Under a day."}
+      testable: {ok: true, note: "Notice and date visible on load."}
+
+  - id: S-03
+    epic: E1
+    title: Get my dealer's licences from what my company will do
+    as_a: P1
+    i_want: to tick the activities my company will carry out with the device
+    so_that: I am told which dealer's licences I need without interpreting licence prose
+    map: {activity: Describe my business and device, step: Activities}
+    issues: [A-06]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: []
+    estimate: {points: 5, relative_to: S-14, rationale: "Like S-14 it adds a result block, but also a multi-select question and five activity rules with exceptions (retail, re-export, own manufacture)."}
+    wsjf: {business_value: 13, time_criticality: 8, risk_reduction: 5, score: 5.2}
+    wsjf_rationale: Licences are needed by every supplying company; decision 5 in the task analysis.
+    invest:
+      independent: {ok: true, note: "Can ship with the result page showing licences only."}
+      negotiable: {ok: true, note: "Activity labels in plain language are open to testing."}
+      valuable: {ok: true, note: "Answers 'which licences?' directly."}
+      estimable: {ok: true, note: "Rules listed in the Quick Guide and licence page."}
+      small: {ok: true, note: "One question, one result block."}
+      testable: {ok: true, note: "Activity combinations map to licence lists."}
+
+  - id: S-04
+    epic: E1
+    title: Give my device's risk class or be sent to HSA's classification tools
+    as_a: P1
+    i_want: to pick the risk class, or say I don't know
+    so_that: I either get the route for my class or know to classify the device first
+    map: {activity: Describe my business and device, step: Risk class}
+    issues: [A-06]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: []
+    estimate: {points: 3, relative_to: S-14, rationale: "Same size as S-14: one question, one blocker message, two outbound links."}
+    wsjf: {business_value: 8, time_criticality: 8, risk_reduction: 8, score: 8.0}
+    wsjf_rationale: Class drives every later rule, and an unsure user must not get a route.
+    invest:
+      independent: {ok: true, note: "No dependencies."}
+      negotiable: {ok: true, note: "Whether to embed the classification tool is open."}
+      valuable: {ok: true, note: "Stops users choosing a route for an unknown class."}
+      estimable: {ok: true, note: "Five options, one branch."}
+      small: {ok: true, note: "A few days."}
+      testable: {ok: true, note: "'I don't know' shows the blocker and tool links."}
+
+  - id: S-05
+    epic: E1
+    title: Answer only the questions that matter to my case
+    as_a: P1
+    i_want: questions about approvals, history and safety to appear only when they can change my answer
+    so_that: I finish quickly and am not asked things that do not apply
+    map: {activity: Describe my business and device, step: Approvals and history}
+    issues: [A-06]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: [S-04]
+    estimate: {points: 5, relative_to: S-14, rationale: "Bigger than S-14: show-conditions for six questions interact with class and approval count."}
+    wsjf: {business_value: 8, time_criticality: 5, risk_reduction: 3, score: 3.2}
+    wsjf_rationale: Shortens the Class A and retail paths to three questions.
+    invest:
+      independent: {ok: false, note: "Needs the class answer from S-04 in the same release."}
+      negotiable: {ok: true, note: "Which questions to always show is open."}
+      valuable: {ok: true, note: "Fewer questions for most users."}
+      estimable: {ok: true, note: "Show-conditions are enumerable."}
+      small: {ok: true, note: "Within a sprint."}
+      testable: {ok: true, note: "Question count per path is checkable."}
+
+  - id: S-06
+    epic: E1
+    title: See an honest progress count
+    as_a: P1
+    i_want: the counter to say "of up to N" when later questions depend on my answers
+    so_that: I am not told there are more questions than I will see
+    map: {activity: Describe my business and device, step: Approvals and history}
+    issues: [A-11]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: true
+    depends_on: [S-05]
+    estimate: {points: 1, relative_to: S-08, rationale: "One display rule on existing state, same as S-08."}
+    wsjf: {business_value: 2, time_criticality: 1, risk_reduction: 2, score: 5.0}
+    wsjf_rationale: Small trust gain, very cheap.
+    invest:
+      independent: {ok: true, note: "S-05 ships in R1, before this story."}
+      negotiable: {ok: true, note: "A step indicator without a total is an alternative."}
+      valuable: {ok: true, note: "Avoids the overstated 'of 15' pattern."}
+      estimable: {ok: true, note: "One function."}
+      small: {ok: true, note: "Hours."}
+      testable: {ok: true, note: "Counter text on the first question."}
+
+  - id: S-07
+    epic: E1
+    title: Be told what to fix when I miss an answer
+    as_a: P1
+    i_want: an error message next to the question when I continue without choosing
+    so_that: I can correct it without guessing
+    map: {activity: Describe my business and device, step: Correct my answers}
+    issues: []
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: []
+    estimate: {points: 2, relative_to: S-08, rationale: "S-08 plus an announced error state and focus handling."}
+    wsjf: {business_value: 5, time_criticality: 3, risk_reduction: 5, score: 6.5}
+    wsjf_rationale: Required for accessibility conformance; cheap.
+    invest:
+      independent: {ok: true, note: "Works on any question."}
+      negotiable: {ok: true, note: "Message wording."}
+      valuable: {ok: true, note: "Prevents silent failure."}
+      estimable: {ok: true, note: "Known pattern."}
+      small: {ok: true, note: "A day or two."}
+      testable: {ok: true, note: "Error text and role=alert."}
+
+  - id: S-08
+    epic: E1
+    title: Choose "None of these" without contradicting my other answers
+    as_a: P2
+    i_want: 'the "None of these" option to clear the agencies I ticked, and an agency to clear "None of these"'
+    so_that: my answer cannot say both
+    map: {activity: Describe my business and device, step: Approvals and history}
+    issues: [B-07]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: true
+    depends_on: []
+    estimate: {points: 1, relative_to: S-08, rationale: "Anchor story for 1 point."}
+    wsjf: {business_value: 3, time_criticality: 1, risk_reduction: 3, score: 7.0}
+    wsjf_rationale: Same defect pattern as the users' e-form consent question (B-07).
+    invest:
+      independent: {ok: true, note: "No dependencies."}
+      negotiable: {ok: true, note: "Could be a separate yes/no question instead."}
+      valuable: {ok: true, note: "Removes contradictory input."}
+      estimable: {ok: true, note: "Anchor."}
+      small: {ok: true, note: "Hours."}
+      testable: {ok: true, note: "Checkbox states after each click."}
+
+  - id: S-09
+    epic: E1
+    title: Go back and change an answer
+    as_a: P1
+    i_want: a Back button that keeps my earlier answers selected
+    so_that: I can correct one answer without starting again
+    map: {activity: Describe my business and device, step: Correct my answers}
+    issues: [A-03]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: [S-05]
+    estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: state handling plus discarding answers to questions no longer shown."}
+    wsjf: {business_value: 5, time_criticality: 3, risk_reduction: 5, score: 4.33}
+    wsjf_rationale: A stale answer driving the route would be a wrong answer, not just an annoyance.
+    invest:
+      independent: {ok: false, note: "Discarding hidden answers depends on S-05's show-conditions, same release."}
+      negotiable: {ok: true, note: "A summary page with edit links is an alternative."}
+      valuable: {ok: true, note: "Corrections without restarting."}
+      estimable: {ok: true, note: "Known state model."}
+      small: {ok: true, note: "Within a sprint."}
+      testable: {ok: true, note: "Previous selection is still checked after Back."}
+
+  - id: S-10
+    epic: E1
+    title: Complete the checker with the keyboard alone
+    as_a: P1
+    i_want: focus to move to each new question and every control to work with Tab, Space and Enter
+    so_that: I can use the checker without a mouse or with a screen reader
+    map: {activity: Describe my business and device, step: Correct my answers}
+    issues: []
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: [S-07]
+    estimate: {points: 3, relative_to: S-14, rationale: "Like S-14 in size: focus management across two screen types plus manual screen-reader checks."}
+    wsjf: {business_value: 5, time_criticality: 5, risk_reduction: 8, score: 6.0}
+    wsjf_rationale: Accessibility is a release criterion for a public service, and late fixes are expensive.
+    invest:
+      independent: {ok: false, note: "Error focus behaviour comes from S-07 in the same release."}
+      negotiable: {ok: true, note: "Focus target (heading or first input) is open."}
+      valuable: {ok: true, note: "Keyboard and screen-reader users can finish."}
+      estimable: {ok: true, note: "Known pattern."}
+      small: {ok: true, note: "Within a sprint."}
+      testable: {ok: true, note: "Keyboard-only run reaches the result; screen reader check in UAT."}
+
+  - id: S-11
+    epic: E2
+    title: See the fastest Class B registration route I qualify for
+    as_a: P1
+    i_want: the checker to work out the route from my approvals, marketing history, safety record and rejections
+    so_that: I do not have to interpret the route table against my device
+    map: {activity: See what applies, step: Registration route}
+    issues: [A-03, A-06, A-16]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: [S-04, S-05]
+    estimate: {points: 8, relative_to: S-11, rationale: "Anchor story for 8 points."}
+    wsjf: {business_value: 20, time_criticality: 8, risk_reduction: 13, score: 5.12}
+    wsjf_rationale: The route is the decision users find hardest and the one with a financial penalty when wrong.
+    invest:
+      independent: {ok: false, note: "Needs class (S-04) and the conditional questions (S-05) in the same release."}
+      negotiable: {ok: true, note: "Whether to show all open routes or only the fastest."}
+      valuable: {ok: true, note: "Answers decisions 1 and 2 in the task analysis."}
+      estimable: {ok: true, note: "Anchor."}
+      small: {ok: true, note: "Largest story that still fits one sprint."}
+      testable: {ok: true, note: "Each condition combination maps to one route."}
+
+  - id: S-12
+    epic: E2
+    title: See my Class C route, including the EU-Australia MRA rule
+    as_a: P2
+    i_want: to be asked whether my EU and TGA approvals came via the MRA only when that matters
+    so_that: my approvals are counted the way the Class C guide says
+    map: {activity: See what applies, step: Registration route}
+    issues: [A-03]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: true
+    depends_on: [S-11]
+    estimate: {points: 5, relative_to: S-11, rationale: "Reuses S-11's structure; fewer new conditions but one new question."}
+    wsjf: {business_value: 8, time_criticality: 3, risk_reduction: 8, score: 3.8}
+    wsjf_rationale: Same costly failure mode as S-11 for a smaller group.
+    invest:
+      independent: {ok: true, note: "S-11 ships in R1."}
+      negotiable: {ok: true, note: "MRA wording."}
+      valuable: {ok: true, note: "Prevents miscounting approvals."}
+      estimable: {ok: true, note: "Mirrors S-11."}
+      small: {ok: true, note: "Within a sprint."}
+      testable: {ok: true, note: "MRA question appears only for EU plus TGA."}
+
+  - id: S-13
+    epic: E2
+    title: See my Class D route, including drug-device and excluded categories
+    as_a: P1
+    i_want: Class D special categories to change the route and fees
+    so_that: I get the right route for high-risk devices
+    map: {activity: See what applies, step: Registration route}
+    issues: [A-03]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: true
+    depends_on: [S-11]
+    estimate: {points: 5, relative_to: S-11, rationale: "Smaller than S-11: three route variants, separate drug-device fee table."}
+    wsjf: {business_value: 8, time_criticality: 2, risk_reduction: 5, score: 3.0}
+    wsjf_rationale: Fewer applicants than Class B, high fees at stake.
+    invest:
+      independent: {ok: true, note: "S-11 ships in R1."}
+      negotiable: {ok: true, note: "Category grouping."}
+      valuable: {ok: true, note: "Covers the highest-fee class."}
+      estimable: {ok: true, note: "Mirrors S-11."}
+      small: {ok: true, note: "Within a sprint."}
+      testable: {ok: true, note: "Full route and fee for a Class D device without approvals."}
+
+  - id: S-14
+    epic: E2
+    title: See fees as application plus evaluation with a first-year total
+    as_a: P1
+    i_want: the route's application and evaluation fees and an indicative total including licences
+    so_that: I can budget without adding figures from three tables
+    map: {activity: See what applies, step: Fees}
+    issues: [A-08]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: [S-03, S-11]
+    estimate: {points: 3, relative_to: S-14, rationale: "Anchor story for 3 points."}
+    wsjf: {business_value: 8, time_criticality: 5, risk_reduction: 3, score: 5.33}
+    wsjf_rationale: Removes arithmetic (A-08), a frequent support question in the task model.
+    invest:
+      independent: {ok: false, note: "Totals licence fees (S-03) and route fees (S-11), both in R1."}
+      negotiable: {ok: true, note: "Whether to include retention fees."}
+      valuable: {ok: true, note: "Budget in one figure."}
+      estimable: {ok: true, note: "Anchor."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "Total for P1 is a fixed figure."}
+
+  - id: S-15
+    epic: E2
+    title: See the document checklist for my route
+    as_a: P1
+    i_want: a checklist of the documents my recommended route needs
+    so_that: I can start preparing without opening a generic guidance index
+    map: {activity: See what applies, step: Documents}
+    issues: [A-09]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: [S-11]
+    estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: one block, lists already transcribed."}
+    wsjf: {business_value: 8, time_criticality: 5, risk_reduction: 3, score: 5.33}
+    wsjf_rationale: Documents are the longest lead-time item for applicants.
+    invest:
+      independent: {ok: false, note: "Needs the recommended route from S-11, same release."}
+      negotiable: {ok: true, note: "Linking each document to its template."}
+      valuable: {ok: true, note: "Answers decision 3."}
+      estimable: {ok: true, note: "Lists exist per route."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "Item count per route."}
+
+  - id: S-16
+    epic: E2
+    title: See which quality system evidence is accepted
+    as_a: P1
+    i_want: the QMS evidence for each licence as a "one of these" list
+    so_that: I know a single certificate is enough
+    map: {activity: See what applies, step: Licences}
+    issues: [A-06]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: true
+    depends_on: [S-03]
+    estimate: {points: 2, relative_to: S-08, rationale: "S-08 plus class-dependent variants for Class A and re-export."}
+    wsjf: {business_value: 5, time_criticality: 2, risk_reduction: 3, score: 5.0}
+    wsjf_rationale: Answers decisions 6 and 7; secondary to the route.
+    invest:
+      independent: {ok: true, note: "S-03 ships in R1."}
+      negotiable: {ok: true, note: "Order of options."}
+      valuable: {ok: true, note: "Prevents over-preparing."}
+      estimable: {ok: true, note: "Short lists."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "List shown under each licence."}
+
+  - id: S-17
+    epic: E2
+    title: Learn how to get access to SHARE
+    as_a: P1
+    i_want: the Corppass steps for SHARE access in the result
+    so_that: my company's Corppass set-up does not block me after I have prepared everything
+    map: {activity: See what applies, step: Access}
+    issues: [A-06]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: []
+    estimate: {points: 1, relative_to: S-08, rationale: "Static text block, same as S-08."}
+    wsjf: {business_value: 5, time_criticality: 5, risk_reduction: 5, score: 15.0}
+    wsjf_rationale: Drop-off risk 4 in the task analysis; trivial to deliver.
+    invest:
+      independent: {ok: true, note: "Static content."}
+      negotiable: {ok: true, note: "Level of detail."}
+      valuable: {ok: true, note: "Removes a late blocker."}
+      estimable: {ok: true, note: "Two steps of text."}
+      small: {ok: true, note: "Hours."}
+      testable: {ok: true, note: "Access section present on every result."}
+
+  - id: S-18
+    epic: E3
+    title: Be told where HSA's own pages disagree
+    as_a: P1
+    i_want: a warning when the overview and the route guide state a condition differently, with the stricter reading applied
+    so_that: I do not rely on the more permissive page and lose my fees
+    map: {activity: Check I can trust it, step: Conflicting pages}
+    issues: [A-03]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: [S-11]
+    estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: per-route flags and one warning block."}
+    wsjf: {business_value: 8, time_criticality: 5, risk_reduction: 13, score: 8.67}
+    wsjf_rationale: Guards the one decision with a forfeit penalty.
+    invest:
+      independent: {ok: false, note: "Attaches to S-11's routes, same release."}
+      negotiable: {ok: true, note: "Wording; whether to name the pages."}
+      valuable: {ok: true, note: "Prevents a costly wrong route."}
+      estimable: {ok: true, note: "Four known conflicts."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "Warning appears for IBR Condition 2."}
+
+  - id: S-19
+    epic: E3
+    title: Be warned of forfeiture before choosing an immediate route
+    as_a: P1
+    i_want: the consequence of an eligibility error shown next to an immediate route
+    so_that: I check every condition before I commit
+    map: {activity: Check I can trust it, step: Irreversible choices}
+    issues: [A-04]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: true
+    depends_on: [S-11]
+    estimate: {points: 2, relative_to: S-08, rationale: "S-08 plus class-specific wording (forfeit for B, non-refund for C)."}
+    wsjf: {business_value: 8, time_criticality: 5, risk_reduction: 13, score: 13.0}
+    wsjf_rationale: Highest risk reduction per point in the backlog.
+    invest:
+      independent: {ok: false, note: "Shown only for S-11's immediate routes, same release."}
+      negotiable: {ok: true, note: "Placement."}
+      valuable: {ok: true, note: "Avoids lost registrations."}
+      estimable: {ok: true, note: "Two messages."}
+      small: {ok: true, note: "Hours."}
+      testable: {ok: true, note: "Warning appears when an immediate route is recommended."}
+
+  - id: S-20
+    epic: E3
+    title: See the HSA source behind every result block
+    as_a: P1
+    i_want: each block to link to the HSA page it was transcribed from, opening in a new tab
+    so_that: I can check the rule myself
+    map: {activity: Check I can trust it, step: Sources}
+    issues: [A-03]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: true
+    depends_on: [S-11]
+    estimate: {points: 2, relative_to: S-08, rationale: "S-08 plus a source registry."}
+    wsjf: {business_value: 5, time_criticality: 2, risk_reduction: 5, score: 6.0}
+    wsjf_rationale: Builds trust; cheap once sources are catalogued.
+    invest:
+      independent: {ok: true, note: "S-11 ships in R1."}
+      negotiable: {ok: true, note: "Inline or footnote style."}
+      valuable: {ok: true, note: "Users can verify."}
+      estimable: {ok: true, note: "Known source list."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "Links present and open in a new tab."}
+
+  - id: S-21
+    epic: E2
+    title: Retailers and re-exporters see what applies to them
+    as_a: P1
+    i_want: retail-only and re-export-only companies to get their own short answer
+    so_that: they are not shown a registration route they do not need
+    map: {activity: See what applies, step: Licences}
+    issues: [A-06]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: true
+    depends_on: [S-03]
+    estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: two alternative result variants."}
+    wsjf: {business_value: 5, time_criticality: 2, risk_reduction: 3, score: 3.33}
+    wsjf_rationale: Smaller groups; avoids misleading them.
+    invest:
+      independent: {ok: true, note: "S-03 ships in R1."}
+      negotiable: {ok: true, note: "Depth of re-export guidance."}
+      valuable: {ok: true, note: "Correct short answer."}
+      estimable: {ok: true, note: "Two variants."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "Retail path shows no licence."}
+
+  - id: S-22
+    epic: E4
+    title: Print or save my answer as a PDF
+    as_a: P1
+    i_want: a print button on the result
+    so_that: I can file the answer with the application work
+    map: {activity: Act on it, step: Keep the answer}
+    issues: []
+    release: R2
+    moscow: Should
+    implemented_in_prototype: true
+    depends_on: [S-11]
+    estimate: {points: 1, relative_to: S-08, rationale: "Browser print plus a print stylesheet."}
+    wsjf: {business_value: 3, time_criticality: 1, risk_reduction: 1, score: 5.0}
+    wsjf_rationale: Low effort, moderate value.
+    invest:
+      independent: {ok: true, note: "S-11 ships in R1."}
+      negotiable: {ok: true, note: "PDF generation server-side is an option."}
+      valuable: {ok: true, note: "Record for the team."}
+      estimable: {ok: true, note: "Known."}
+      small: {ok: true, note: "Hours."}
+      testable: {ok: true, note: "Print dialog is requested."}
+
+  - id: S-23
+    epic: E4
+    title: Copy my answer as text for a colleague
+    as_a: P1
+    i_want: to copy the whole answer as plain text
+    so_that: I can paste it into an email or ticket
+    map: {activity: Act on it, step: Keep the answer}
+    issues: []
+    release: R2
+    moscow: Could
+    implemented_in_prototype: true
+    depends_on: [S-11]
+    estimate: {points: 2, relative_to: S-08, rationale: "S-08 plus a plain-text renderer that must stay in step with the page."}
+    wsjf: {business_value: 3, time_criticality: 1, risk_reduction: 1, score: 2.5}
+    wsjf_rationale: Nice to have.
+    invest:
+      independent: {ok: true, note: "S-11 ships in R1."}
+      negotiable: {ok: true, note: "Markdown or plain text."}
+      valuable: {ok: true, note: "Sharing."}
+      estimable: {ok: true, note: "Known."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "Clipboard text contains the route."}
+
+  - id: S-24
+    epic: E4
+    title: Save my answers and continue later
+    as_a: P1
+    i_want: a link that restores my answers
+    so_that: I can check a fact with a colleague and come back
+    map: {activity: Act on it, step: Continue later}
+    issues: []
+    release: R3
+    moscow: Could
+    implemented_in_prototype: false
+    depends_on: [S-05]
+    estimate: {points: 5, relative_to: S-14, rationale: "Bigger than S-14: state encoding, versioning when rules change, privacy review."}
+    wsjf: {business_value: 3, time_criticality: 1, risk_reduction: 2, score: 1.2}
+    wsjf_rationale: Most users finish in one sitting (8 questions at most).
+    invest:
+      independent: {ok: true, note: "S-05 ships in R1."}
+      negotiable: {ok: true, note: "Link vs. account-based save."}
+      valuable: {ok: true, note: "Interrupted sessions."}
+      estimable: {ok: true, note: "Known pattern; privacy review adds uncertainty."}
+      small: {ok: true, note: "Within a sprint."}
+      testable: {ok: true, note: "Link restores the same result."}
+
+  - id: S-25
+    epic: E4
+    title: Pre-fill my SHARE application from the answer
+    as_a: P1
+    i_want: the result to start my SHARE licence and registration applications with the facts I gave
+    so_that: I do not re-enter them
+    map: {activity: Act on it, step: Apply}
+    issues: [A-06]
+    release: null
+    moscow: Won't
+    implemented_in_prototype: false
+    depends_on: [S-15, S-17]
+    estimate: {points: 13, relative_to: S-11, rationale: "Larger than S-11: integration with a system behind Corppass that this project cannot see. Too big and too uncertain; must be split after discovery."}
+    wsjf: {business_value: 13, time_criticality: 2, risk_reduction: 3, score: 1.38}
+    wsjf_rationale: Valuable but needs SHARE's owners; out of scope for this backlog.
+    invest:
+      independent: {ok: false, note: "Depends on SHARE interfaces that are unknown."}
+      negotiable: {ok: true, note: "Deep link with parameters vs. API."}
+      valuable: {ok: true, note: "Removes re-keying."}
+      estimable: {ok: true, note: "Estimated with high uncertainty only."}
+      small: {ok: false, note: "13 points; split after a discovery spike."}
+      testable: {ok: true, note: "Fields in SHARE match the answers."}
+
+  - id: S-26
+    epic: E5
+    title: Maintain route conditions in one table
+    as_a: CO
+    i_want: route conditions held once and rendered into the overview, the guides and the checker
+    so_that: the pages cannot disagree again
+    map: {activity: Keep the rules right, step: Maintain rules}
+    issues: [A-03]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: false
+    depends_on: [S-18]
+    estimate: {points: 8, relative_to: S-11, rationale: "Same as S-11: content model plus rendering into existing pages."}
+    wsjf: {business_value: 8, time_criticality: 3, risk_reduction: 13, score: 3.0}
+    wsjf_rationale: Removes the root cause of A-03.
+    invest:
+      independent: {ok: true, note: "S-18 ships in R1."}
+      negotiable: {ok: true, note: "Where the table lives."}
+      valuable: {ok: true, note: "No more conflicting pages."}
+      estimable: {ok: true, note: "Known content set."}
+      small: {ok: true, note: "Fits a sprint if rendering is limited to three pages."}
+      testable: {ok: true, note: "Rendered conditions identical across pages."}
+
+  - id: S-27
+    epic: E5
+    title: Get alerted to broken links on guidance pages
+    as_a: CO
+    i_want: a scheduled link check that alerts me when a link fails
+    so_that: dead ends like the 404 checker are fixed within days
+    map: {activity: Keep the rules right, step: Monitor links}
+    issues: [A-01, A-02]
+    release: R1
+    moscow: Must
+    implemented_in_prototype: false
+    depends_on: []
+    estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: crawler config, schedule and an alert channel."}
+    wsjf: {business_value: 5, time_criticality: 8, risk_reduction: 8, score: 7.0}
+    wsjf_rationale: Stops the A-01 and A-02 class of defect from recurring.
+    invest:
+      independent: {ok: true, note: "No dependencies."}
+      negotiable: {ok: true, note: "Schedule and alert channel."}
+      valuable: {ok: true, note: "Prevents dead ends."}
+      estimable: {ok: true, note: "552-link audit already scripted in the review."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "A planted broken link raises an alert."}
+
+  - id: S-28
+    epic: E5
+    title: Test rule changes before they are published
+    as_a: CO
+    i_want: a rule change to run the checker's acceptance tests before it goes live
+    so_that: an edit cannot silently change someone's route
+    map: {activity: Keep the rules right, step: Maintain rules}
+    issues: [A-03]
+    release: R2
+    moscow: Should
+    implemented_in_prototype: false
+    depends_on: [S-26]
+    estimate: {points: 5, relative_to: S-14, rationale: "Bigger than S-14: pipeline wiring and reviewer workflow."}
+    wsjf: {business_value: 5, time_criticality: 2, risk_reduction: 8, score: 3.0}
+    wsjf_rationale: Protects S-26's single table.
+    invest:
+      independent: {ok: false, note: "Needs S-26's table, same release."}
+      negotiable: {ok: true, note: "Review workflow."}
+      valuable: {ok: true, note: "Safe edits."}
+      estimable: {ok: true, note: "Known pattern."}
+      small: {ok: true, note: "Within a sprint."}
+      testable: {ok: true, note: "A breaking edit is blocked."}
+
+  - id: S-29
+    epic: E6
+    title: File an initial mandatory report online and get a reference number
+    as_a: P3
+    i_want: an online form instead of emailing a Word file
+    so_that: I get an acknowledgement and a reference number at submission
+    map: {activity: Report an adverse event, step: Submit and track}
+    issues: [B-01]
+    release: R3
+    moscow: Should
+    implemented_in_prototype: false
+    depends_on: []
+    estimate: {points: 8, relative_to: S-11, rationale: "Like S-11 in size: 49 labelled fields and attachments, though rules are simpler."}
+    wsjf: {business_value: 13, time_criticality: 8, risk_reduction: 8, score: 3.62}
+    wsjf_rationale: Statutory deadlines and no acknowledgement today (B-01).
+    invest:
+      independent: {ok: true, note: "No dependencies."}
+      negotiable: {ok: true, note: "Form platform."}
+      valuable: {ok: true, note: "Tracked submission."}
+      estimable: {ok: true, note: "Field list known from the Word form."}
+      small: {ok: true, note: "Fits a sprint if attachments reuse the platform's upload."}
+      testable: {ok: true, note: "Reference shown on submission."}
+
+  - id: S-30
+    epic: E6
+    title: See which reporting deadline applies from the event category
+    as_a: P3
+    i_want: the deadline (48 hours, 10 or 30 days) shown when I choose the event category
+    so_that: I file on time
+    map: {activity: Report an adverse event, step: Fill in the report}
+    issues: [B-04]
+    release: R3
+    moscow: Should
+    implemented_in_prototype: false
+    depends_on: [S-29]
+    estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: one mapping and one message."}
+    wsjf: {business_value: 8, time_criticality: 8, risk_reduction: 8, score: 8.0}
+    wsjf_rationale: Late reports are a compliance failure.
+    invest:
+      independent: {ok: false, note: "Lives in S-29's form, same release."}
+      negotiable: {ok: true, note: "Show date or countdown."}
+      valuable: {ok: true, note: "On-time filing."}
+      estimable: {ok: true, note: "Three categories."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "Category maps to deadline."}
+
+  - id: S-31
+    epic: E6
+    title: Look up IMDRF codes inside the form
+    as_a: P3
+    i_want: to search IMDRF terms from the form
+    so_that: I do not switch to another website mid-report
+    map: {activity: Report an adverse event, step: Fill in the report}
+    issues: [B-03]
+    release: R3
+    moscow: Could
+    implemented_in_prototype: false
+    depends_on: [S-29]
+    estimate: {points: 5, relative_to: S-14, rationale: "Bigger than S-14: code list import, search and licence check of the code list."}
+    wsjf: {business_value: 5, time_criticality: 2, risk_reduction: 3, score: 2.0}
+    wsjf_rationale: Saves time but reports can be filed without it.
+    invest:
+      independent: {ok: false, note: "Lives in S-29's form, same release."}
+      negotiable: {ok: true, note: "Search vs. picker."}
+      valuable: {ok: true, note: "Fewer context switches."}
+      estimable: {ok: true, note: "Known code list."}
+      small: {ok: true, note: "Within a sprint."}
+      testable: {ok: true, note: "Term search returns its code."}
+
+  - id: S-32
+    epic: E6
+    title: Report as a clinic or home user without picking a hospital
+    as_a: P4
+    i_want: the institution field to accept a clinic or "not applicable"
+    so_that: I can submit a report that fits my setting
+    map: {activity: Report an adverse event, step: Fill in the report}
+    issues: [B-06]
+    release: R3
+    moscow: Should
+    implemented_in_prototype: false
+    depends_on: []
+    estimate: {points: 1, relative_to: S-08, rationale: "One field option, same as S-08."}
+    wsjf: {business_value: 3, time_criticality: 2, risk_reduction: 3, score: 8.0}
+    wsjf_rationale: Removes a blocker for a whole user group at almost no cost.
+    invest:
+      independent: {ok: true, note: "Separate form."}
+      negotiable: {ok: true, note: "Free text vs. option."}
+      valuable: {ok: true, note: "Clinics can report."}
+      estimable: {ok: true, note: "One field."}
+      small: {ok: true, note: "Hours."}
+      testable: {ok: true, note: "Submit with 'Clinic' selected."}
+
+  - id: S-33
+    epic: E6
+    title: Answer the consent question with Yes or No, not both
+    as_a: P4
+    i_want: the consent question to accept a single answer
+    so_that: my consent is unambiguous
+    map: {activity: Report an adverse event, step: Fill in the report}
+    issues: [B-07]
+    release: R3
+    moscow: Should
+    implemented_in_prototype: false
+    depends_on: []
+    estimate: {points: 1, relative_to: S-08, rationale: "Field type change, same as S-08."}
+    wsjf: {business_value: 3, time_criticality: 2, risk_reduction: 5, score: 10.0}
+    wsjf_rationale: Ambiguous consent is a data-protection risk.
+    invest:
+      independent: {ok: true, note: "Separate form."}
+      negotiable: {ok: true, note: "Radio vs. single checkbox."}
+      valuable: {ok: true, note: "Clear consent."}
+      estimable: {ok: true, note: "One field."}
+      small: {ok: true, note: "Hours."}
+      testable: {ok: true, note: "Selecting No clears Yes."}
+
+  - id: S-34
+    epic: E6
+    title: Be sent to the right report form from the landing page
+    as_a: P3
+    i_want: the landing page to ask whether I am a dealer or a user before showing a form
+    so_that: dealers do not file mandatory reports on the users' form
+    map: {activity: Report an adverse event, step: Choose the right form}
+    issues: [B-08]
+    release: R3
+    moscow: Should
+    implemented_in_prototype: false
+    depends_on: [S-29]
+    estimate: {points: 2, relative_to: S-08, rationale: "S-08 plus one routing question."}
+    wsjf: {business_value: 5, time_criticality: 3, risk_reduction: 5, score: 6.5}
+    wsjf_rationale: Prevents mandatory reports going to the wrong channel.
+    invest:
+      independent: {ok: false, note: "Routes to S-29's form, same release."}
+      negotiable: {ok: true, note: "Wording of the question."}
+      valuable: {ok: true, note: "Right channel."}
+      estimable: {ok: true, note: "One page."}
+      small: {ok: true, note: "Days."}
+      testable: {ok: true, note: "Dealer choice opens the dealer form."}
+
+# A story too big for one sprint, split three different ways. Every child must
+# be a vertical slice: it changes the question UI, the rules and the result,
+# and a user could try it on its own.
+splitting:
+  parent:
+    id: X-01
+    as_a: P1
+    i_want: one page that tells me my licences, registration route, fees, documents and access steps
+    so_that: I can apply without reading 13 pages
+    points: 41
+    note: Epic-sized. 41 is the sum of the stories the backlog actually uses (option A), not a fresh estimate.
+  options:
+    - id: A
+      dimension: Workflow step (one decision from the task analysis per slice)
+      chosen: true
+      reason: Each slice removes a numbered decision from the As-Is model, so its value can be measured against the task analysis, and every slice is releasable on its own.
+      slices:
+        - {id: A1, title: "Activities to licences", stories: [S-03], points: 5, layers: [question, rules, result]}
+        - {id: A2, title: "Class and approvals to Class B route", stories: [S-04, S-05, S-11], points: 16, layers: [question, rules, result]}
+        - {id: A3, title: "Route and licences to a first-year fee total", stories: [S-14], points: 3, layers: [question, rules, result]}
+        - {id: A4, title: "Route to document checklist", stories: [S-15], points: 3, layers: [question, rules, result]}
+        - {id: A5, title: "Warnings that guard the route choice", stories: [S-18, S-19], points: 5, layers: [question, rules, result]}
+        - {id: A6, title: "Access steps and corrections", stories: [S-17, S-07, S-09], points: 6, layers: [question, rules, result]}
+        - {id: A7, title: "Keyboard completion", stories: [S-10], points: 3, layers: [question, result]}
+    - id: B
+      dimension: Business-rule variation (one risk class per slice)
+      chosen: false
+      reason: Rejected for R1. The Class B slice alone carries most of the UI, so later slices are small and the first one is not.
+      slices:
+        - {id: B1, title: "Class A: notification and licences only", points: 5, layers: [question, rules, result]}
+        - {id: B2, title: "Class B: immediate, abridged and full routes", points: 21, layers: [question, rules, result]}
+        - {id: B3, title: "Class C and D routes", points: 15, layers: [question, rules, result]}
+    - id: C
+      dimension: Happy path first, then exceptions
+      chosen: false
+      reason: Rejected because the happy-path slice would recommend immediate routes without the forfeiture and conflicting-page warnings (A-03, A-04), which is unsafe to release.
+      slices:
+        - {id: C1, title: "P1's exact case end to end, all facts known", points: 13, layers: [question, rules, result]}
+        - {id: C2, title: "'I don't know' answers and blockers", points: 8, layers: [question, rules, result]}
+        - {id: C3, title: "Conflicting pages and forfeiture warnings", points: 8, layers: [question, rules, result]}
+        - {id: C4, title: "Other activities and classes", points: 12, layers: [question, rules, result]}

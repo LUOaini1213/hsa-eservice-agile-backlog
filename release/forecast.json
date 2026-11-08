@@ -1,0 +1,99 @@
+{
+  "label": "FORECAST from assumed velocities; no sprint has been run; not actuals",
+  "sprint_length_weeks": 2,
+  "velocity": {
+    "low": 8,
+    "likely": 11,
+    "high": 14
+  },
+  "planned_points": 107,
+  "unplanned_points": 13,
+  "releases": [
+    {
+      "release": "R1",
+      "name": "MVP: one-page answer for Class B market entry",
+      "points": 46,
+      "cumulative_points": 46,
+      "sprints": {
+        "high": 4,
+        "likely": 5,
+        "low": 6
+      }
+    },
+    {
+      "release": "R2",
+      "name": "All risk classes, trust and take-away",
+      "points": 36,
+      "cumulative_points": 82,
+      "sprints": {
+        "high": 6,
+        "likely": 8,
+        "low": 11
+      }
+    },
+    {
+      "release": "R3",
+      "name": "Adverse event reporting online",
+      "points": 25,
+      "cumulative_points": 107,
+      "sprints": {
+        "high": 8,
+        "likely": 10,
+        "low": 14
+      }
+    }
+  ],
+  "burnup": {
+    "low": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80,
+      88,
+      96,
+      104,
+      107
+    ],
+    "likely": [
+      0,
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88,
+      99,
+      107,
+      107,
+      107,
+      107,
+      107
+    ],
+    "high": [
+      0,
+      14,
+      28,
+      42,
+      56,
+      70,
+      84,
+      98,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107,
+      107
+    ]
+  }
+}
