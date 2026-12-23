@@ -5,8 +5,9 @@ Feature: Report a device adverse event online
   So that HSA receives it on time with the information it needs
 
   Specification only. The review found that dealers email a Word form with a
-  2 MB limit and get no acknowledgement at submission (B-01). HSA's public page
-  gives 48 hours, 10 or 30 calendar days by category; the category names below
+  2 MB limit, and that the pages reviewed mention no immediate acknowledgement;
+  HSA gives a reference number when it acknowledges the event later (B-01).
+  HSA's public page gives 48 hours, 10 or 30 calendar days by category; the category names below
   follow the review's reading (B-04) and must be confirmed in refinement.
 
   @S-29

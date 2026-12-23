@@ -106,11 +106,12 @@ Acceptance scenarios (features/):
 Estimate rationale: S-08 plus class-specific wording (forfeit for B, non-refund for C).
 WSJF 13.00 = (8+5+13)/2
 Depends on: S-11",Highest,2,hsa-checker must,R1
-110,3,Story,S-18 Be told where HSA's own pages disagree,"As P1, I want a warning when the overview and the route guide state a condition differently, with the stricter reading applied, so that I do not rely on the more permissive page and lose my fees.
+110,3,Story,S-18 Be told where HSA's own pages disagree,"As P1, I want a warning when a route's guide leaves out a condition that the overview lists, with the stricter reading applied, so that I do not rely on the more permissive page and apply for a route my device does not qualify for.
 
 Acceptance scenarios (features/):
 * Conflicting HSA pages are flagged for the Class C expedited route ECR-2 (automated)
 * P1's immediate route carries the forfeiture warning but no conflict warning (automated)
+* IBR Condition 2 carries no conflict warning, as its guide states the past-rejection condition (automated)
 
 Estimate rationale: Same as S-14: per-route flags and one warning block.
 WSJF 8.67 = (8+5+13)/3
@@ -200,13 +201,14 @@ Acceptance scenarios (features/):
 Estimate rationale: Reuses S-11's structure; fewer new conditions but one new question.
 WSJF 3.80 = (8+3+8)/5
 Depends on: S-11",High,5,hsa-checker should,R2
-121,2,Story,S-21 Retailers and re-exporters see what applies to them,"As P1, I want retail-only and re-export-only companies to get their own short answer, so that they are not shown a registration route they do not need.
+121,2,Story,S-21 Retailers and re-exporters see what applies to them,"As P1, I want companies that only sell to end users, only re-export, or do only these two things to get their own short answer, so that they are not shown a registration route they do not need.
 
 Acceptance scenarios (features/):
 * A retailer needs no dealer's licence and no registration (automated)
 * Import solely for re-export uses the Special Access Route (automated)
+* A company that sells to end users and also re-exports gets both answers (automated)
 
-Estimate rationale: Same as S-14: two alternative result variants.
+Estimate rationale: Same as S-14: two result variants and a text that combines them.
 WSJF 3.33 = (5+2+3)/3
 Depends on: S-03",High,3,hsa-checker should,R2
 122,2,Story,"S-13 See my Class D route, including drug-device and excluded categories","As P1, I want Class D special categories to change the route and fees, so that I get the right route for high-risk devices.

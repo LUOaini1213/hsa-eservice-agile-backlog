@@ -2,7 +2,7 @@
 # adverse-event reporting increment.
 #
 # Planning artefact only. Personas come from the independent UX review
-# (LUOaini1213/hsa-eservice-ux-review, commit e55ecbc); internal roles marked
+# (LUOaini1213/hsa-eservice-ux-review, commit 644431a); internal roles marked
 # "assumed" are proto-personas that have not been validated with anyone.
 # Priorities, WSJF scores and estimates are the author's assumptions, written to
 # be re-scored with a product owner and team in the inception workshop
@@ -12,8 +12,8 @@
 
 meta:
   product: Device market-entry checker
-  as_at: "2026-11-06"
-  source_review_commit: e55ecbcc32ec5d9fcc6ff3e49ae9e6b94c9f8390
+  as_at: "2026-12-24"
+  source_review_commit: 644431a11ee0ada7228a50346fb56875b3928e0f
   estimate_scale: [1, 2, 3, 5, 8, 13]
   wsjf_scale: [1, 2, 3, 5, 8, 13, 20]
   wsjf_formula: "(business_value + time_criticality + risk_reduction) / job_size, job_size = story points"
@@ -376,7 +376,7 @@ stories:
     depends_on: [S-11]
     estimate: {points: 5, relative_to: S-11, rationale: "Reuses S-11's structure; fewer new conditions but one new question."}
     wsjf: {business_value: 8, time_criticality: 3, risk_reduction: 8, score: 3.8}
-    wsjf_rationale: Same costly failure mode as S-11 for a smaller group.
+    wsjf_rationale: Same failure mode as S-11 (a route the device does not qualify for) for a smaller group.
     invest:
       independent: {ok: true, note: "S-11 ships in R1."}
       negotiable: {ok: true, note: "MRA wording."}
@@ -504,8 +504,8 @@ stories:
     epic: E3
     title: Be told where HSA's own pages disagree
     as_a: P1
-    i_want: a warning when the overview and the route guide state a condition differently, with the stricter reading applied
-    so_that: I do not rely on the more permissive page and lose my fees
+    i_want: a warning when a route's guide leaves out a condition that the overview lists, with the stricter reading applied
+    so_that: I do not rely on the more permissive page and apply for a route my device does not qualify for
     map: {activity: Check I can trust it, step: Conflicting pages}
     issues: [A-03]
     release: R1
@@ -514,14 +514,14 @@ stories:
     depends_on: [S-11]
     estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: per-route flags and one warning block."}
     wsjf: {business_value: 8, time_criticality: 5, risk_reduction: 13, score: 8.67}
-    wsjf_rationale: Guards against relying on the more permissive page. The three conflicts affect ECR-1, ECR-2 and EDR (Classes C and D) only, and the warning scenario needs the Class C route that S-12 plans for R2, so its Must and R1 placement should be challenged in the workshop.
+    wsjf_rationale: Guards against relying on the more permissive page. The three conflicts affect ECR-1, ECR-2 and EDR (Classes C and D) only, their guides do not say what an eligibility error costs (A-03), and the warning scenario needs the Class C route that S-12 plans for R2, so its Must and R1 placement should be challenged in the workshop.
     invest:
       independent: {ok: false, note: "Attaches to S-11's routes, same release."}
       negotiable: {ok: true, note: "Wording; whether to name the pages."}
-      valuable: {ok: true, note: "Prevents a costly wrong route."}
+      valuable: {ok: true, note: "Prevents a wrong route choice."}
       estimable: {ok: true, note: "Three known conflicts (ECR-1, ECR-2, EDR)."}
       small: {ok: true, note: "Days."}
-      testable: {ok: true, note: "Warning appears for ECR-2 (Class C)."}
+      testable: {ok: true, note: "Warning appears for ECR-2 (Class C) and not for IBR Condition 2 (Class B)."}
 
   - id: S-19
     epic: E3
@@ -573,7 +573,7 @@ stories:
     epic: E2
     title: Retailers and re-exporters see what applies to them
     as_a: P1
-    i_want: retail-only and re-export-only companies to get their own short answer
+    i_want: companies that only sell to end users, only re-export, or do only these two things to get their own short answer
     so_that: they are not shown a registration route they do not need
     map: {activity: See what applies, step: Licences}
     issues: [A-06]
@@ -581,14 +581,14 @@ stories:
     moscow: Should
     implemented_in_prototype: true
     depends_on: [S-03]
-    estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: two alternative result variants."}
+    estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: two result variants and a text that combines them."}
     wsjf: {business_value: 5, time_criticality: 2, risk_reduction: 3, score: 3.33}
     wsjf_rationale: Smaller groups; avoids misleading them.
     invest:
       independent: {ok: true, note: "S-03 ships in R1."}
       negotiable: {ok: true, note: "Depth of re-export guidance."}
       valuable: {ok: true, note: "Correct short answer."}
-      estimable: {ok: true, note: "Two variants."}
+      estimable: {ok: true, note: "Two variants and their combination."}
       small: {ok: true, note: "Days."}
       testable: {ok: true, note: "Retail path shows no licence."}
 
@@ -726,7 +726,7 @@ stories:
       independent: {ok: true, note: "No dependencies."}
       negotiable: {ok: true, note: "Schedule and alert channel."}
       valuable: {ok: true, note: "Prevents dead ends."}
-      estimable: {ok: true, note: "552-link audit already scripted in the review."}
+      estimable: {ok: true, note: "The review already scripts an audit of 560 links (552 checked over HTTP)."}
       small: {ok: true, note: "Days."}
       testable: {ok: true, note: "A planted broken link raises an alert."}
 
@@ -767,7 +767,7 @@ stories:
     depends_on: []
     estimate: {points: 8, relative_to: S-11, rationale: "Like S-11 in size: 49 labelled fields and attachments, though rules are simpler."}
     wsjf: {business_value: 13, time_criticality: 8, risk_reduction: 8, score: 3.62}
-    wsjf_rationale: Statutory deadlines and no acknowledgement today (B-01).
+    wsjf_rationale: Statutory deadlines, and the pages reviewed mention no immediate acknowledgement (B-01).
     invest:
       independent: {ok: true, note: "No dependencies."}
       negotiable: {ok: true, note: "Form platform."}

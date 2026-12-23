@@ -20,7 +20,7 @@ Customer segment: **persona P1**, regulatory executive at a Singapore distributo
 |---|---|---|
 | Guided questionnaire (E1: S-03 to S-10) | Asks facts, not rule interpretations: 9 decisions become 0 for P1 | Shows "of up to N" so the end is in sight (S-06) |
 | One-page result (E2: S-11 to S-17, S-21) | Computes the route and the fee total; lists licences, documents and SHARE access | Printable and copyable checklist (S-22, S-23) |
-| Trust layer (E3: S-02, S-18 to S-20) | Flags where HSA pages disagree and applies the stricter reading; forfeiture warning before the choice | Every block cites its source page and the as-at date |
+| Trust layer (E3: S-02, S-18 to S-20) | Applies the stricter reading where HSA pages disagree and flags a condition that a route's guide leaves out; forfeiture warning before the choice | Every block cites its source page and the as-at date |
 | Rules upkeep (E5: S-01, S-26 to S-28) | Removes the dead ends; one table so pages cannot drift apart again | Changes tested before publishing |
 
 ## Fit

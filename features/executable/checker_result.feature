@@ -192,6 +192,19 @@ Feature: Show my answer on one page
     And the registration section says "Apply under the Special Access Route for import for re-export"
     And the indicative first-year fees are "$2,500"
 
+  @S-21 @executable
+  Scenario: A company that sells to end users and also re-exports gets both answers
+    When I answer these questions in order:
+      | question             | answer                                                                                                           |
+      | do with the device   | Sell it only to end users, such as patients or clinics; Import it only to re-export it, not for use in Singapore |
+      | registered with ACRA | Yes                                                                                                              |
+      | risk class           | Class B                                                                                                          |
+    Then I see the result page after 3 questions
+    And the registration section says "Units you import only to re-export: product registration is not mandatory"
+    And the registration section says "Units you sell to end users: no registration application from you"
+    And I see a warning containing "This result assumes these are different units"
+    And the indicative first-year fees are "$2,500"
+
   @S-16 @executable
   Scenario: Quality system evidence is a choice of one, with a Class A declaration
     When I answer these questions in order:
