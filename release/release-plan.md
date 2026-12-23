@@ -7,7 +7,7 @@
 1. **Releases are slices across the story map**, not columns: R1 already covers every backbone step P1 needs, thinly (see [story map](../backlog/story-map.md)).
 2. **Must-haves go in R1.** The backlog lint fails if a Must story is planned later, or if any story depends on a story planned in a later release.
 3. **Within a release, order is by WSJF** (cost of delay divided by size), adjusted so a story never precedes a same-release story it depends on. At the likely velocity of 11 points, the first R1 sprint would pull S-01 (fix the dead links), S-17 (SHARE access steps), S-04 (risk class) and S-27 (link monitoring), 9 points, plus S-07 (2) if the team is confident. S-19, the forfeiture warning, has the third-highest WSJF in R1 but waits for S-11, the route story it attaches to.
-4. **Forecast = cumulative points / velocity**, rounded up to whole sprints, for a low, likely and high velocity. The spread is the message: one number would hide the uncertainty.
+4. **Forecast = cumulative points / velocity**, rounded up to whole sprints, for a low, likely and high velocity. The spread is the message: one number would hide the uncertainty. Points are treated as divisible between sprints; a plan that must finish whole stories inside each sprint can need more sprints than shown, most of all at the low velocity.
 
 ## Forecast
 

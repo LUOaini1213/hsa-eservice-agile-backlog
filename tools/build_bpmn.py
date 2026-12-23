@@ -2,12 +2,12 @@
 
 The models are declared below as lanes, nodes on a column grid and flows; this
 script writes standard BPMN 2.0 XML with BPMNDI coordinates, so the files open
-in bpmn.io, Camunda Modeler or any BPMN 2.0 tool. Hand edits in a modeler are
-fine too: CI validates whatever is in process/*.bpmn, and `--check` only
-reports when the committed file differs from this generator's output.
+in bpmn.io, Camunda Modeler or any BPMN 2.0 tool. Change the model here, not in
+a modeler: CI runs `--check`, which fails when a committed file differs from
+this generator's output.
 
 As-Is follows the task analysis in the UX review (persona P1, Class B importer
-and wholesaler, journey observed on 15 October 2026). To-Be follows the
+and wholesaler, walked through by the reviewer on 15 October 2026). To-Be follows the
 prototype. Neither was produced with or for HSA.
 """
 from __future__ import annotations

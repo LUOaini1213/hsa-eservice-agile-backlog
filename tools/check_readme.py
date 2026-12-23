@@ -1,4 +1,4 @@
-"""Check that every bold number in README.md matches metrics.json.
+"""Check that every bold number in README.md, and the assumed velocity, match metrics.json.
 
 Each rule is a regex with the number(s) in groups, and the metric(s) they must
 equal. Any bold text containing a digit that no rule covers also fails, so a
@@ -29,6 +29,7 @@ def rules(m):
         (r"\*\*(\d+) automated runs\*\*", [m["executable_test_cases"]]),
         (r"The other \*\*(\d+)\*\* specify", [m["scenarios_spec_only"]]),
         (r"\*\*(\d+) of (\d+)\*\* stories are already built", [m["stories_built_in_prototype"], m["stories"]]),
+        (r"assumed (\d+)–(\d+) points per two-week sprint", [m["velocity"]["low"], m["velocity"]["high"]]),
         (r"R1 in \*\*(\d+) to (\d+) sprints\*\*", [fc["R1"]["high"], fc["R1"]["low"]]),
         (r"all three releases in \*\*(\d+) to (\d+) sprints\*\*", [fc["R3"]["high"], fc["R3"]["low"]]),
         (r"Plants \*\*(\d+) defects\*\*", [m["mutants"]]),

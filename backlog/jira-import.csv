@@ -73,6 +73,7 @@ Depends on: S-07",Highest,3,hsa-checker must,R1
 
 Acceptance scenarios (features/):
 * Class B importer and wholesaler with one FDA clearance (persona P1) (automated)
+* A manufacturer without a UEN needs one licence and ACRA registration first (automated)
 * Test participants understand the activity options
 
 Estimate rationale: Like S-14 it adds a result block, but also a multi-select question and five activity rules with exceptions (retail, re-export, own manufacture).
@@ -91,6 +92,7 @@ Depends on: S-04",Highest,5,hsa-checker must,R1
 Acceptance scenarios (features/):
 * Class B importer and wholesaler with one FDA clearance (persona P1) (automated)
 * For Class B, EU and TGA approvals count as one (automated)
+* One failed condition rules out every Class B immediate route (automated)
 
 Estimate rationale: Anchor story for 8 points.
 WSJF 5.12 = (20+8+13)/8
@@ -107,7 +109,7 @@ Depends on: S-11",Highest,2,hsa-checker must,R1
 110,3,Story,S-18 Be told where HSA's own pages disagree,"As P1, I want a warning when the overview and the route guide state a condition differently, with the stricter reading applied, so that I do not rely on the more permissive page and lose my fees.
 
 Acceptance scenarios (features/):
-* Conflicting HSA pages are flagged for IBR Condition 2 (automated)
+* Conflicting HSA pages are flagged for the Class C expedited route ECR-2 (automated)
 * P1's immediate route carries the forfeiture warning but no conflict warning (automated)
 
 Estimate rationale: Same as S-14: per-route flags and one warning block.
@@ -193,6 +195,7 @@ Depends on: S-11",High,1,hsa-checker should,R2
 
 Acceptance scenarios (features/):
 * Class C approvals granted via the EU-Australia MRA (persona P2) (automated)
+* A failed condition closes the faster Class C routes it applies to (automated)
 
 Estimate rationale: Reuses S-11's structure; fewer new conditions but one new question.
 WSJF 3.80 = (8+3+8)/5
@@ -210,6 +213,8 @@ Depends on: S-03",High,3,hsa-checker should,R2
 
 Acceptance scenarios (features/):
 * Class D device with no reference approvals goes to the full route (automated)
+* An excluded category or a past rejection rules out the Class D expedited route (automated)
+* A Class D device containing a drug uses the drug-device fees (automated)
 
 Estimate rationale: Smaller than S-11: three route variants, separate drug-device fee table.
 WSJF 3.00 = (8+2+5)/5

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import html
 import io
 import json
@@ -165,6 +166,18 @@ def forecast(data, assumptions) -> dict:
     }
 
 
+def chart_labels(fc) -> list[str]:
+    """Text the SVG must show: every forecast input the chart is drawn from."""
+    v = fc["velocity"]
+    return ["FORECAST burn-up", "not actuals", f"({v['low']}-{v['high']} pts/sprint)", f"Forecast at {v['likely']} pts/sprint",
+            f"({fc['sprint_length_weeks']} weeks each"] + [f"{r['release']} ({r['cumulative_points']} pts)" for r in fc["releases"]]
+
+
+def chart_id(fc) -> str:
+    """Written into the PNG, so --check can tell which forecast it was drawn from."""
+    return "forecast.json sha256 " + hashlib.sha256(json.dumps(fc, indent=2).encode()).hexdigest()
+
+
 def draw_burnup(fc, svg_path, png_path):
     import matplotlib
     matplotlib.use("Agg")
@@ -189,7 +202,7 @@ def draw_burnup(fc, svg_path, png_path):
     ax.text(0.99, 0.02, "FORECAST", transform=ax.transAxes, ha="right", va="bottom", fontsize=28, color="#c0392b", alpha=0.18, fontweight="bold")
     fig.tight_layout()
     fig.savefig(svg_path, metadata={"Date": None})
-    fig.savefig(png_path, metadata={"Software": None})
+    fig.savefig(png_path, metadata={"Software": None, "Description": chart_id(fc)})
     plt.close(fig)
 
 
@@ -403,9 +416,11 @@ def build(check: bool) -> int:
             stale.append("release/burnup-forecast.svg/png")
         else:
             body = svg.read_text(encoding="utf-8")
-            for must in ("FORECAST burn-up", "not actuals", f"{v['low']}-{v['high']} pts/sprint"):
+            for must in chart_labels(fc):
                 if must not in body:
                     stale.append(f"release/burnup-forecast.svg (missing label '{must}')")
+            if chart_id(fc).encode() not in png.read_bytes():
+                stale.append("release/burnup-forecast.png (drawn from another forecast)")
         for rel, src in SITE_ASSETS.items():
             dst = ROOT / "docs" / rel
             if not dst.exists() or dst.read_bytes() != src.read_bytes():

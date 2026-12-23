@@ -13,18 +13,20 @@ Feature: Let me trust the answer and act on it
     And the notice shows the as-at date "2026-10-15"
 
   @S-18 @executable
-  Scenario: Conflicting HSA pages are flagged for IBR Condition 2
+  Scenario: Conflicting HSA pages are flagged for the Class C expedited route ECR-2
     When I answer these questions in order:
       | question                          | answer                                         |
       | do with the device                | Bring it into Singapore (import)               |
       | registered with ACRA              | Yes                                            |
-      | risk class                        | Class B                                        |
+      | risk class                        | Class C                                        |
       | describe the device               | None of these                                  |
       | reference agencies                | Health Canada; US FDA (510(k), De Novo or PMA) |
       | marketed for at least three years | No, or I'm not sure                            |
       | linked anywhere in the world      | No                                             |
       | ever rejected                     | No                                             |
-    Then I see a warning containing "HSA pages differ on this route's conditions"
+    Then the recommended route is "Expedited Class C Registration (ECR-2)"
+    And the route fees read "HSA fees: $560 application + $3,340 evaluation"
+    And I see a warning containing "'no prior rejection/withdrawal' for ECR-2"
     And I see a warning containing "This tool applies the stricter reading"
 
   @S-18 @S-19 @executable

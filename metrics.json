@@ -11,10 +11,10 @@
     "Could": 3,
     "Won't": 1
   },
-  "scenarios": 46,
-  "scenarios_executable": 24,
+  "scenarios": 51,
+  "scenarios_executable": 29,
   "scenarios_spec_only": 22,
-  "executable_test_cases": 26,
+  "executable_test_cases": 38,
   "bpmn": {
     "as-is": {
       "tasks": 15,
@@ -25,14 +25,14 @@
       "gateways": 5
     }
   },
-  "mutants": 51,
+  "mutants": 72,
   "mutant_groups": {
     "backlog": 15,
     "bpmn": 8,
     "forecast": 3,
     "gherkin": 6,
     "harness": 3,
-    "prototype": 14,
+    "prototype": 35,
     "readme": 1,
     "uml": 1
   },
