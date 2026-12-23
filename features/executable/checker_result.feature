@@ -72,14 +72,14 @@ Feature: Show my answer on one page
       | Health Canada; US FDA (510(k), De Novo or PMA)                                                     | Immediate Class B Registration (IBR), Condition 2 |
 
   @S-11 @executable
-  Scenario Outline: One failed condition rules out the Class B immediate route
+  Scenario Outline: One failed condition rules out every Class B immediate route
     When I answer these questions in order:
       | question                          | answer                           |
       | do with the device                | Bring it into Singapore (import) |
       | registered with ACRA              | Yes                              |
       | risk class                        | Class B                          |
-      | describe the device               | None of these                    |
-      | reference agencies                | US FDA (510(k), De Novo or PMA)  |
+      | describe the device               | <device>                         |
+      | reference agencies                | <agencies>                       |
       | marketed for at least three years | Yes                              |
       | linked anywhere in the world      | <safety issue>                   |
       | ever rejected                     | <rejected>                       |
@@ -87,9 +87,31 @@ Feature: Show my answer on one page
     And the route fees read "HSA fees: $560 application + $2,010 evaluation"
 
     Examples:
-      | safety issue         | rejected             |
-      | Yes, or I'm not sure | No                   |
-      | No                   | Yes, or I'm not sure |
+      | device                                               | agencies                                       | safety issue         | rejected             |
+      | None of these                                        | US FDA (510(k), De Novo or PMA)                | Yes, or I'm not sure | No                   |
+      | None of these                                        | US FDA (510(k), De Novo or PMA)                | No                   | Yes, or I'm not sure |
+      | It is solely a standalone medical mobile application | Health Canada; US FDA (510(k), De Novo or PMA) | Yes, or I'm not sure | No                   |
+      | It is solely a standalone medical mobile application | Health Canada; US FDA (510(k), De Novo or PMA) | No                   | Yes, or I'm not sure |
+
+  @S-12 @executable
+  Scenario Outline: A failed condition closes the faster Class C routes it applies to
+    When I answer these questions in order:
+      | question                          | answer                                         |
+      | do with the device                | Bring it into Singapore (import)               |
+      | registered with ACRA              | Yes                                            |
+      | risk class                        | Class C                                        |
+      | describe the device               | <device>                                       |
+      | reference agencies                | Health Canada; US FDA (510(k), De Novo or PMA) |
+      | marketed for at least three years | Yes                                            |
+      | linked anywhere in the world      | <safety issue>                                 |
+      | ever rejected                     | <rejected>                                     |
+    Then the recommended route is "<route>"
+
+    Examples:
+      | device                                               | safety issue         | rejected             | route                                  |
+      | It is solely a standalone medical mobile application | Yes, or I'm not sure | No                   | Expedited Class C Registration (ECR-2) |
+      | It is solely a standalone medical mobile application | No                   | Yes, or I'm not sure | Abridged route                         |
+      | Hip, knee or shoulder joint replacement implant      | No                   | No                   | Abridged route                         |
 
   @S-13 @executable
   Scenario: Class D device with no reference approvals goes to the full route
@@ -105,7 +127,7 @@ Feature: Show my answer on one page
     And the indicative first-year fees are "$13,670"
 
   @S-13 @executable
-  Scenario Outline: An excluded Class D implant cannot take the expedited route
+  Scenario Outline: An excluded category or a past rejection rules out the Class D expedited route
     When I answer these questions in order:
       | question             | answer                                         |
       | do with the device   | Bring it into Singapore (import)               |
@@ -113,14 +135,15 @@ Feature: Show my answer on one page
       | risk class           | Class D (highest risk)                         |
       | describe the device  | <category>                                     |
       | reference agencies   | Health Canada; US FDA (510(k), De Novo or PMA) |
-      | ever rejected        | No                                             |
+      | ever rejected        | <rejected>                                     |
     Then the recommended route is "<route>"
     And the indicative first-year fees are "<total>"
 
     Examples:
-      | category                                                                                         | route                                  | total  |
-      | None of these                                                                                    | Expedited Class D Registration (EDR)   | $7,600 |
-      | Active implantable device, or implant in contact with the central circulatory or nervous system | Abridged route                         | $7,920 |
+      | category                                                                                        | rejected             | route                                | total  |
+      | None of these                                                                                   | No                   | Expedited Class D Registration (EDR) | $7,600 |
+      | Active implantable device, or implant in contact with the central circulatory or nervous system | No                   | Abridged route                       | $7,920 |
+      | None of these                                                                                   | Yes, or I'm not sure | Abridged route                       | $7,920 |
 
   @S-13 @executable
   Scenario: A Class D device containing a drug uses the drug-device fees

@@ -1,6 +1,6 @@
 # HSA e-service agile backlog
 
-An agile business-analysis package for one product: a **medical-device market-entry checker** that tells a company, on one page, which dealer's licences, registration route, fees, documents and access steps apply to its device. It takes the redesign from my earlier [independent UX review of HSA's medical-device e-services](https://github.com/LUOaini1213/hsa-eservice-ux-review) and turns it into what a delivery team would need: vision, process models, a story map, a prioritised and estimated backlog, executable acceptance criteria, a release forecast and a UAT plan.
+An agile business-analysis package for one proposed product: a **medical-device market-entry checker** that tells a company, on one page, which dealer's licences, registration route, fees, documents and access steps apply to its device. It takes the redesign from my earlier [independent UX review of HSA's medical-device e-services](https://github.com/LUOaini1213/hsa-eservice-ux-review) and turns it into what a delivery team would need: vision, process models, a story map, a prioritised and estimated backlog, executable acceptance criteria, a release forecast and a UAT plan.
 
 **Rendered view:** <https://luoaini1213.github.io/hsa-eservice-agile-backlog/> · **Live prototype:** <https://luoaini1213.github.io/hsa-eservice-ux-review/> (the tests run on the pinned copy in [`prototype/`](prototype/SOURCE.md))
 
@@ -11,7 +11,7 @@ An agile business-analysis package for one product: a **medical-device market-en
 - **34 user stories** in **6 epics**, from five personas (four from the review, one assumed internal role).
 - **107 story points** planned across **3 releases**; one 13-point story is deliberately left unplanned until a discovery spike splits it.
 - MoSCoW: **14 Must**, **16 Should**, **3 Could**, **1 Won't**. Every Must sits in R1; the lint fails otherwise.
-- **50 Gherkin scenarios**; **28** of them are executable and expand to **32 automated runs** against the prototype. The other **22** specify stories the prototype does not build, or checks that need a person.
+- **51 Gherkin scenarios**; **29** of them are executable and expand to **38 automated runs** against the prototype. The other **22** specify stories the prototype does not build, or checks that need a person.
 - **22 of 34** stories are already built in the prototype; for each one the lint requires at least one executable scenario, and for every unbuilt story it forbids one.
 - Forecast at an assumed 8–14 points per two-week sprint: R1 in **4 to 6 sprints**, all three releases in **8 to 14 sprints**. This is a planning forecast, not a commitment, and it lets points run over sprint boundaries; finishing whole stories inside each sprint can take longer.
 
@@ -47,7 +47,7 @@ Everything is plain text in the repository and checked in CI:
 | `tools/generate.py --check` | A stale story map, backlog table, Jira CSV, forecast, release plan, UAT list or site |
 | `tools/build_bpmn.py --check` | A `.bpmn` file that differs from its generator |
 | `tools/check_readme.py` | Any bold number in this README, or the assumed velocity, that differs from `metrics.json` |
-| `tools/mutate.py` | Plants **60 defects** — in the backlog, the Gherkin, the BPMN and UML, the prototype under test, the test harness, the forecast and this README — and fails unless the matching check reports every one (a crash or timeout does not count) |
+| `tools/mutate.py` | Plants **72 defects** — in the backlog, the Gherkin, the BPMN and UML, the prototype under test, the test harness, the forecast and this README — and fails unless the matching check reports every one (a crash or timeout does not count) |
 
 The mutation check matters because "all green" proves nothing on its own: each planted defect is a realistic mistake (a fee transcribed wrong, a 13-point story ticked as Small, a gateway branch without a label, a Then step whose assertion was deleted) and CI only passes if the relevant check goes red for it. The defects were chosen by the author of the checks, so this shows that these mistakes are caught, not what share of unknown ones would be.
 

@@ -92,7 +92,7 @@ Depends on: S-04",Highest,5,hsa-checker must,R1
 Acceptance scenarios (features/):
 * Class B importer and wholesaler with one FDA clearance (persona P1) (automated)
 * For Class B, EU and TGA approvals count as one (automated)
-* One failed condition rules out the Class B immediate route (automated)
+* One failed condition rules out every Class B immediate route (automated)
 
 Estimate rationale: Anchor story for 8 points.
 WSJF 5.12 = (20+8+13)/8
@@ -195,6 +195,7 @@ Depends on: S-11",High,1,hsa-checker should,R2
 
 Acceptance scenarios (features/):
 * Class C approvals granted via the EU-Australia MRA (persona P2) (automated)
+* A failed condition closes the faster Class C routes it applies to (automated)
 
 Estimate rationale: Reuses S-11's structure; fewer new conditions but one new question.
 WSJF 3.80 = (8+3+8)/5
@@ -212,7 +213,7 @@ Depends on: S-03",High,3,hsa-checker should,R2
 
 Acceptance scenarios (features/):
 * Class D device with no reference approvals goes to the full route (automated)
-* An excluded Class D implant cannot take the expedited route (automated)
+* An excluded category or a past rejection rules out the Class D expedited route (automated)
 * A Class D device containing a drug uses the drug-device fees (automated)
 
 Estimate rationale: Smaller than S-11: three route variants, separate drug-device fee table.

@@ -14,8 +14,8 @@ The Result column is blank on purpose: no UAT has been run.
 | UAT-06 | [Completing the checker with the keyboard only](../features/executable/checker_questions.feature#L95) | S-10 | R1 | Automated |  |  |
 | UAT-07 | [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) | S-03, S-11, S-14, S-15, S-17 | R1 | Automated |  |  |
 | UAT-08 | [For Class B, EU and TGA approvals count as one](../features/executable/checker_result.feature#L55) (2 examples) | S-11 | R1 | Automated |  |  |
-| UAT-09 | [One failed condition rules out the Class B immediate route](../features/executable/checker_result.feature#L75) (2 examples) | S-11 | R1 | Automated |  |  |
-| UAT-10 | [A manufacturer without a UEN needs one licence and ACRA registration first](../features/executable/checker_result.feature#L138) | S-03 | R1 | Automated |  |  |
+| UAT-09 | [One failed condition rules out every Class B immediate route](../features/executable/checker_result.feature#L75) (4 examples) | S-11 | R1 | Automated |  |  |
+| UAT-10 | [A manufacturer without a UEN needs one licence and ACRA registration first](../features/executable/checker_result.feature#L161) | S-03 | R1 | Automated |  |  |
 | UAT-11 | [Conflicting HSA pages are flagged for the Class C expedited route ECR-2](../features/executable/checker_trust.feature#L16) | S-18 | R1 | Automated |  |  |
 | UAT-12 | [P1's immediate route carries the forfeiture warning but no conflict warning](../features/executable/checker_trust.feature#L33) | S-18, S-19 | R1 | Automated |  |  |
 | UAT-13 | [No forfeiture warning when no immediate route is recommended](../features/executable/checker_trust.feature#L48) | S-19 | R1 | Automated |  |  |
@@ -32,27 +32,28 @@ The Result column is blank on purpose: no UAT has been run.
 | UAT-24 | [The first question shows an upper bound, not a fixed total](../features/executable/checker_questions.feature#L37) | S-06 | R2 | Automated |  |  |
 | UAT-25 | ["None of these" and an agency cannot both be ticked](../features/executable/checker_questions.feature#L56) | S-08 | R2 | Automated |  |  |
 | UAT-26 | [Class C approvals granted via the EU-Australia MRA (persona P2)](../features/executable/checker_result.feature#L38) | S-12 | R2 | Automated |  |  |
-| UAT-27 | [Class D device with no reference approvals goes to the full route](../features/executable/checker_result.feature#L95) | S-13 | R2 | Automated |  |  |
-| UAT-28 | [An excluded Class D implant cannot take the expedited route](../features/executable/checker_result.feature#L108) (2 examples) | S-13 | R2 | Automated |  |  |
-| UAT-29 | [A Class D device containing a drug uses the drug-device fees](../features/executable/checker_result.feature#L126) | S-13 | R2 | Automated |  |  |
-| UAT-30 | [A retailer needs no dealer's licence and no registration](../features/executable/checker_result.feature#L150) | S-21 | R2 | Automated |  |  |
-| UAT-31 | [Import solely for re-export uses the Special Access Route](../features/executable/checker_result.feature#L162) | S-21 | R2 | Automated |  |  |
-| UAT-32 | [Quality system evidence is a choice of one, with a Class A declaration](../features/executable/checker_result.feature#L173) | S-16 | R2 | Automated |  |  |
-| UAT-33 | [The tool says what it is and when its rules were read](../features/executable/checker_trust.feature#L11) | S-02 | R2 | Automated |  |  |
-| UAT-34 | [Every source link opens the HSA page in a new tab](../features/executable/checker_trust.feature#L59) | S-20 | R2 | Automated |  |  |
-| UAT-35 | [The answer can be printed or saved as PDF](../features/executable/checker_trust.feature#L69) | S-22 | R2 | Automated |  |  |
-| UAT-36 | [The answer can be copied as text for a colleague](../features/executable/checker_trust.feature#L79) | S-23 | R2 | Automated |  |  |
-| UAT-37 | [One edit to a route condition updates every page that shows it](../features/spec/entry_and_upkeep.feature#L40) | S-26 | R2 | Specification |  |  |
-| UAT-38 | [A page cannot publish a condition that is not in the table](../features/spec/entry_and_upkeep.feature#L46) | S-26 | R2 | Specification |  |  |
-| UAT-39 | [A rule change that alters a persona's route is held for review](../features/spec/entry_and_upkeep.feature#L52) | S-28 | R2 | Specification |  |  |
-| UAT-40 | [Submitting an initial report returns a reference number on screen](../features/spec/adverse_event.feature#L13) | S-29 | R3 | Specification |  |  |
-| UAT-41 | [Attachments are not limited by an email size cap](../features/spec/adverse_event.feature#L21) | S-29 | R3 | Specification |  |  |
-| UAT-42 | [A missing required field is named before submission](../features/spec/adverse_event.feature#L27) | S-29 | R3 | Specification |  |  |
-| UAT-43 | [The deadline follows from the event category](../features/spec/adverse_event.feature#L34) (3 examples) | S-30 | R3 | Specification |  |  |
-| UAT-44 | [Finding an IMDRF code without leaving the form](../features/spec/adverse_event.feature#L46) | S-31 | R3 | Specification |  |  |
-| UAT-45 | [A clinic nurse reports without choosing a hospital](../features/spec/adverse_event.feature#L53) | S-32 | R3 | Specification |  |  |
-| UAT-46 | [Consent accepts only one answer](../features/spec/adverse_event.feature#L60) | S-33 | R3 | Specification |  |  |
-| UAT-47 | [The landing page sends each reporter to the right form](../features/spec/adverse_event.feature#L67) (2 examples) | S-34 | R3 | Specification |  |  |
-| UAT-48 | [A saved link restores my answers](../features/spec/take_away.feature#L6) | S-24 | R3 | Specification |  |  |
-| UAT-49 | [A saved link made under older rules says so](../features/spec/take_away.feature#L14) | S-24 | R3 | Specification |  |  |
-| UAT-50 | [Starting a SHARE application from the result](../features/spec/take_away.feature#L21) | S-25 | - | Specification |  |  |
+| UAT-27 | [A failed condition closes the faster Class C routes it applies to](../features/executable/checker_result.feature#L97) (3 examples) | S-12 | R2 | Automated |  |  |
+| UAT-28 | [Class D device with no reference approvals goes to the full route](../features/executable/checker_result.feature#L117) | S-13 | R2 | Automated |  |  |
+| UAT-29 | [An excluded category or a past rejection rules out the Class D expedited route](../features/executable/checker_result.feature#L130) (3 examples) | S-13 | R2 | Automated |  |  |
+| UAT-30 | [A Class D device containing a drug uses the drug-device fees](../features/executable/checker_result.feature#L149) | S-13 | R2 | Automated |  |  |
+| UAT-31 | [A retailer needs no dealer's licence and no registration](../features/executable/checker_result.feature#L173) | S-21 | R2 | Automated |  |  |
+| UAT-32 | [Import solely for re-export uses the Special Access Route](../features/executable/checker_result.feature#L185) | S-21 | R2 | Automated |  |  |
+| UAT-33 | [Quality system evidence is a choice of one, with a Class A declaration](../features/executable/checker_result.feature#L196) | S-16 | R2 | Automated |  |  |
+| UAT-34 | [The tool says what it is and when its rules were read](../features/executable/checker_trust.feature#L11) | S-02 | R2 | Automated |  |  |
+| UAT-35 | [Every source link opens the HSA page in a new tab](../features/executable/checker_trust.feature#L59) | S-20 | R2 | Automated |  |  |
+| UAT-36 | [The answer can be printed or saved as PDF](../features/executable/checker_trust.feature#L69) | S-22 | R2 | Automated |  |  |
+| UAT-37 | [The answer can be copied as text for a colleague](../features/executable/checker_trust.feature#L79) | S-23 | R2 | Automated |  |  |
+| UAT-38 | [One edit to a route condition updates every page that shows it](../features/spec/entry_and_upkeep.feature#L40) | S-26 | R2 | Specification |  |  |
+| UAT-39 | [A page cannot publish a condition that is not in the table](../features/spec/entry_and_upkeep.feature#L46) | S-26 | R2 | Specification |  |  |
+| UAT-40 | [A rule change that alters a persona's route is held for review](../features/spec/entry_and_upkeep.feature#L52) | S-28 | R2 | Specification |  |  |
+| UAT-41 | [Submitting an initial report returns a reference number on screen](../features/spec/adverse_event.feature#L13) | S-29 | R3 | Specification |  |  |
+| UAT-42 | [Attachments are not limited by an email size cap](../features/spec/adverse_event.feature#L21) | S-29 | R3 | Specification |  |  |
+| UAT-43 | [A missing required field is named before submission](../features/spec/adverse_event.feature#L27) | S-29 | R3 | Specification |  |  |
+| UAT-44 | [The deadline follows from the event category](../features/spec/adverse_event.feature#L34) (3 examples) | S-30 | R3 | Specification |  |  |
+| UAT-45 | [Finding an IMDRF code without leaving the form](../features/spec/adverse_event.feature#L46) | S-31 | R3 | Specification |  |  |
+| UAT-46 | [A clinic nurse reports without choosing a hospital](../features/spec/adverse_event.feature#L53) | S-32 | R3 | Specification |  |  |
+| UAT-47 | [Consent accepts only one answer](../features/spec/adverse_event.feature#L60) | S-33 | R3 | Specification |  |  |
+| UAT-48 | [The landing page sends each reporter to the right form](../features/spec/adverse_event.feature#L67) (2 examples) | S-34 | R3 | Specification |  |  |
+| UAT-49 | [A saved link restores my answers](../features/spec/take_away.feature#L6) | S-24 | R3 | Specification |  |  |
+| UAT-50 | [A saved link made under older rules says so](../features/spec/take_away.feature#L14) | S-24 | R3 | Specification |  |  |
+| UAT-51 | [Starting a SHARE application from the result](../features/spec/take_away.feature#L21) | S-25 | - | Specification |  |  |

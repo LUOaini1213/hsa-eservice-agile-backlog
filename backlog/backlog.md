@@ -26,7 +26,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 | 18 | **S-06** See an honest progress count | E1 | R2 | Should | 1 | 2+1+2 | 5.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2/0 | yes |
 | 19 | **S-16** See which quality system evidence is accepted | E2 | R2 | Should | 2 | 5+2+3 | 5.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/0 | yes |
 | 20 | **S-22** Print or save my answer as a PDF | E4 | R2 | Should | 1 | 3+1+1 | 5.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/0 | yes |
-| 21 | **S-12** See my Class C route, including the EU-Australia MRA rule | E2 | R2 | Should | 5 | 8+3+8 | 3.80 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/0 | yes |
+| 21 | **S-12** See my Class C route, including the EU-Australia MRA rule | E2 | R2 | Should | 5 | 8+3+8 | 3.80 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2/0 | yes |
 | 22 | **S-21** Retailers and re-exporters see what applies to them | E2 | R2 | Should | 3 | 5+2+3 | 3.33 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2/0 | yes |
 | 23 | **S-13** See my Class D route, including drug-device and excluded categories | E2 | R2 | Should | 5 | 8+2+5 | 3.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3/0 | yes |
 | 24 | **S-26** Maintain route conditions in one table | E5 | R2 | Should | 8 | 8+3+13 | 3.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0/2 | no |
@@ -110,7 +110,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E1 · R1 · Must · 5 points (relative to S-14: Like S-14 it adds a result block, but also a multi-select question and five activity rules with exceptions (retail, re-export, own manufacture).)
 - WSJF 5.20: Licences are needed by every supplying company; decision 5 in the task analysis.
 - Depends on: nothing · Review issues: A-06
-- Acceptance: [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) (executable); [A manufacturer without a UEN needs one licence and ACRA registration first](../features/executable/checker_result.feature#L138) (executable); [Test participants understand the activity options](../features/spec/manual_uat.feature#L29)
+- Acceptance: [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) (executable); [A manufacturer without a UEN needs one licence and ACRA registration first](../features/executable/checker_result.feature#L161) (executable); [Test participants understand the activity options](../features/spec/manual_uat.feature#L29)
 - INVEST notes: I: Can ship with the result page showing licences only.; N: Activity labels in plain language are open to testing.; V: Answers 'which licences?' directly.; E: Rules listed in the Quick Guide and licence page.; S: One question, one result block.; T: Activity combinations map to licence lists.
 
 ### S-05 Answer only the questions that matter to my case
@@ -130,7 +130,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E2 · R1 · Must · 8 points (relative to S-11: Anchor story for 8 points.)
 - WSJF 5.12: The route is the decision users find hardest and the one with a financial penalty when wrong.
 - Depends on: S-04, S-05 · Review issues: A-03, A-06, A-16
-- Acceptance: [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) (executable); [For Class B, EU and TGA approvals count as one](../features/executable/checker_result.feature#L55) (executable); [One failed condition rules out the Class B immediate route](../features/executable/checker_result.feature#L75) (executable)
+- Acceptance: [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) (executable); [For Class B, EU and TGA approvals count as one](../features/executable/checker_result.feature#L55) (executable); [One failed condition rules out every Class B immediate route](../features/executable/checker_result.feature#L75) (executable)
 - INVEST notes: I: Needs class (S-04) and the conditional questions (S-05) in the same release.; N: Whether to show all open routes or only the fastest.; V: Answers decisions 1 and 2 in the task analysis.; E: Anchor.; S: Largest story that still fits one sprint.; T: Each condition combination maps to one route.
 
 ### S-19 Be warned of forfeiture before choosing an immediate route
@@ -148,7 +148,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 **As** P1 (Regulatory executive at a distributor (Class B importer and wholesaler)), **I want** a warning when the overview and the route guide state a condition differently, with the stricter reading applied, **so that** I do not rely on the more permissive page and lose my fees.
 
 - Epic E3 · R1 · Must · 3 points (relative to S-14: Same as S-14: per-route flags and one warning block.)
-- WSJF 8.67: Guards against relying on the more permissive page. The three conflicts affect ECR-1, ECR-2 and EDR (Classes C and D) only, so its Must and R1 placement should be challenged in the workshop.
+- WSJF 8.67: Guards against relying on the more permissive page. The three conflicts affect ECR-1, ECR-2 and EDR (Classes C and D) only, and the warning scenario needs the Class C route that S-12 plans for R2, so its Must and R1 placement should be challenged in the workshop.
 - Depends on: S-11 · Review issues: A-03
 - Acceptance: [Conflicting HSA pages are flagged for the Class C expedited route ECR-2](../features/executable/checker_trust.feature#L16) (executable); [P1's immediate route carries the forfeiture warning but no conflict warning](../features/executable/checker_trust.feature#L33) (executable)
 - INVEST notes: I: Attaches to S-11's routes, same release.; N: Wording; whether to name the pages.; V: Prevents a costly wrong route.; E: Three known conflicts (ECR-1, ECR-2, EDR).; S: Days.; T: Warning appears for ECR-2 (Class C).
@@ -230,7 +230,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E2 · R2 · Should · 2 points (relative to S-08: S-08 plus class-dependent variants for Class A and re-export.)
 - WSJF 5.00: Answers decisions 6 and 7; secondary to the route.
 - Depends on: S-03 · Review issues: A-06
-- Acceptance: [Quality system evidence is a choice of one, with a Class A declaration](../features/executable/checker_result.feature#L173) (executable)
+- Acceptance: [Quality system evidence is a choice of one, with a Class A declaration](../features/executable/checker_result.feature#L196) (executable)
 - INVEST notes: I: S-03 ships in R1.; N: Order of options.; V: Prevents over-preparing.; E: Short lists.; S: Days.; T: List shown under each licence.
 
 ### S-22 Print or save my answer as a PDF
@@ -250,7 +250,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E2 · R2 · Should · 5 points (relative to S-11: Reuses S-11's structure; fewer new conditions but one new question.)
 - WSJF 3.80: Same costly failure mode as S-11 for a smaller group.
 - Depends on: S-11 · Review issues: A-03
-- Acceptance: [Class C approvals granted via the EU-Australia MRA (persona P2)](../features/executable/checker_result.feature#L38) (executable)
+- Acceptance: [Class C approvals granted via the EU-Australia MRA (persona P2)](../features/executable/checker_result.feature#L38) (executable); [A failed condition closes the faster Class C routes it applies to](../features/executable/checker_result.feature#L97) (executable)
 - INVEST notes: I: S-11 ships in R1.; N: MRA wording.; V: Prevents miscounting approvals.; E: Mirrors S-11.; S: Within a sprint.; T: MRA question appears only for EU plus TGA.
 
 ### S-21 Retailers and re-exporters see what applies to them
@@ -260,7 +260,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E2 · R2 · Should · 3 points (relative to S-14: Same as S-14: two alternative result variants.)
 - WSJF 3.33: Smaller groups; avoids misleading them.
 - Depends on: S-03 · Review issues: A-06
-- Acceptance: [A retailer needs no dealer's licence and no registration](../features/executable/checker_result.feature#L150) (executable); [Import solely for re-export uses the Special Access Route](../features/executable/checker_result.feature#L162) (executable)
+- Acceptance: [A retailer needs no dealer's licence and no registration](../features/executable/checker_result.feature#L173) (executable); [Import solely for re-export uses the Special Access Route](../features/executable/checker_result.feature#L185) (executable)
 - INVEST notes: I: S-03 ships in R1.; N: Depth of re-export guidance.; V: Correct short answer.; E: Two variants.; S: Days.; T: Retail path shows no licence.
 
 ### S-13 See my Class D route, including drug-device and excluded categories
@@ -270,7 +270,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E2 · R2 · Should · 5 points (relative to S-11: Smaller than S-11: three route variants, separate drug-device fee table.)
 - WSJF 3.00: Fewer applicants than Class B, high fees at stake.
 - Depends on: S-11 · Review issues: A-03
-- Acceptance: [Class D device with no reference approvals goes to the full route](../features/executable/checker_result.feature#L95) (executable); [An excluded Class D implant cannot take the expedited route](../features/executable/checker_result.feature#L108) (executable); [A Class D device containing a drug uses the drug-device fees](../features/executable/checker_result.feature#L126) (executable)
+- Acceptance: [Class D device with no reference approvals goes to the full route](../features/executable/checker_result.feature#L117) (executable); [An excluded category or a past rejection rules out the Class D expedited route](../features/executable/checker_result.feature#L130) (executable); [A Class D device containing a drug uses the drug-device fees](../features/executable/checker_result.feature#L149) (executable)
 - INVEST notes: I: S-11 ships in R1.; N: Category grouping.; V: Covers the highest-fee class.; E: Mirrors S-11.; S: Within a sprint.; T: Full route and fee for a Class D device without approvals.
 
 ### S-26 Maintain route conditions in one table

@@ -514,7 +514,7 @@ stories:
     depends_on: [S-11]
     estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: per-route flags and one warning block."}
     wsjf: {business_value: 8, time_criticality: 5, risk_reduction: 13, score: 8.67}
-    wsjf_rationale: Guards against relying on the more permissive page. The three conflicts affect ECR-1, ECR-2 and EDR (Classes C and D) only, so its Must and R1 placement should be challenged in the workshop.
+    wsjf_rationale: Guards against relying on the more permissive page. The three conflicts affect ECR-1, ECR-2 and EDR (Classes C and D) only, and the warning scenario needs the Class C route that S-12 plans for R2, so its Must and R1 placement should be challenged in the workshop.
     invest:
       independent: {ok: false, note: "Attaches to S-11's routes, same release."}
       negotiable: {ok: true, note: "Wording; whether to name the pages."}
@@ -926,7 +926,7 @@ splitting:
     - id: C
       dimension: Happy path first, then exceptions
       chosen: false
-      reason: Rejected because the happy-path slice would recommend immediate routes without the forfeiture and conflicting-page warnings (A-03, A-04), which is unsafe to release.
+      reason: Rejected because the happy-path slice would recommend routes without the forfeiture and conflicting-page warnings (A-03, A-04), which is unsafe to release.
       slices:
         - {id: C1, title: "P1's exact case end to end, all facts known", points: 13, layers: [question, rules, result]}
         - {id: C2, title: "'I don't know' answers and blockers", points: 8, layers: [question, rules, result]}
