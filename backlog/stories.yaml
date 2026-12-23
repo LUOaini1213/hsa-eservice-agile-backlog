@@ -123,7 +123,7 @@ stories:
     depends_on: []
     estimate: {points: 2, relative_to: S-08, rationale: "Content change on two pages plus redirects for two dead URLs; more places than S-08 but no logic."}
     wsjf: {business_value: 13, time_criticality: 13, risk_reduction: 8, score: 17.0}
-    wsjf_rationale: Every self-help journey currently ends in a 404 (A-02), so the fix is valuable before anything else ships.
+    wsjf_rationale: Most self-help results link to a 404 (A-02; 51 of 52 risk-class results on 15 October 2026), so the fix is valuable before anything else ships.
     invest:
       independent: {ok: true, note: "Redirects can point to the Registration overview until the checker is live."}
       negotiable: {ok: true, note: "Redirect target and wording of the 404 page are open to discussion."}
@@ -422,7 +422,7 @@ stories:
     depends_on: [S-03, S-11]
     estimate: {points: 3, relative_to: S-14, rationale: "Anchor story for 3 points."}
     wsjf: {business_value: 8, time_criticality: 5, risk_reduction: 3, score: 5.33}
-    wsjf_rationale: Removes arithmetic (A-08), a frequent support question in the task model.
+    wsjf_rationale: Removes arithmetic the applicant does today (A-08; decisions 4 and 8 in the task analysis).
     invest:
       independent: {ok: false, note: "Totals licence fees (S-03) and route fees (S-11), both in R1."}
       negotiable: {ok: true, note: "Whether to include retention fees."}
@@ -514,14 +514,14 @@ stories:
     depends_on: [S-11]
     estimate: {points: 3, relative_to: S-14, rationale: "Same as S-14: per-route flags and one warning block."}
     wsjf: {business_value: 8, time_criticality: 5, risk_reduction: 13, score: 8.67}
-    wsjf_rationale: Guards the one decision with a forfeit penalty.
+    wsjf_rationale: Guards against relying on the more permissive page. The three conflicts affect ECR-1, ECR-2 and EDR (Classes C and D) only, so its Must and R1 placement should be challenged in the workshop.
     invest:
       independent: {ok: false, note: "Attaches to S-11's routes, same release."}
       negotiable: {ok: true, note: "Wording; whether to name the pages."}
       valuable: {ok: true, note: "Prevents a costly wrong route."}
-      estimable: {ok: true, note: "Four known conflicts."}
+      estimable: {ok: true, note: "Three known conflicts (ECR-1, ECR-2, EDR)."}
       small: {ok: true, note: "Days."}
-      testable: {ok: true, note: "Warning appears for IBR Condition 2."}
+      testable: {ok: true, note: "Warning appears for ECR-2 (Class C)."}
 
   - id: S-19
     epic: E3
@@ -652,7 +652,7 @@ stories:
     depends_on: [S-05]
     estimate: {points: 5, relative_to: S-14, rationale: "Bigger than S-14: state encoding, versioning when rules change, privacy review."}
     wsjf: {business_value: 3, time_criticality: 1, risk_reduction: 2, score: 1.2}
-    wsjf_rationale: Most users finish in one sitting (8 questions at most).
+    wsjf_rationale: The checker is short (9 questions at most), so few sessions should need saving; an assumption.
     invest:
       independent: {ok: true, note: "S-05 ships in R1."}
       negotiable: {ok: true, note: "Link vs. account-based save."}

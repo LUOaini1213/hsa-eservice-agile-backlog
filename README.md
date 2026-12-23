@@ -2,9 +2,18 @@
 
 An agile business-analysis package for one product: a **medical-device market-entry checker** that tells a company, on one page, which dealer's licences, registration route, fees, documents and access steps apply to its device. It takes the redesign from my earlier [independent UX review of HSA's medical-device e-services](https://github.com/LUOaini1213/hsa-eservice-ux-review) and turns it into what a delivery team would need: vision, process models, a story map, a prioritised and estimated backlog, executable acceptance criteria, a release forecast and a UAT plan.
 
-**Rendered view:** <https://luoaini1213.github.io/hsa-eservice-agile-backlog/> · **Prototype under test:** <https://luoaini1213.github.io/hsa-eservice-ux-review/>
+**Rendered view:** <https://luoaini1213.github.io/hsa-eservice-agile-backlog/> · **Live prototype:** <https://luoaini1213.github.io/hsa-eservice-ux-review/> (the tests run on the pinned copy in [`prototype/`](prototype/SOURCE.md))
 
 > Independent portfolio work by Wenjie Luo, built from public pages only. It is not commissioned by, affiliated with or endorsed by the Health Sciences Authority (HSA). No workshop, sprint, stakeholder interview or user test has taken place: stakeholders are assumed roles, estimates and priorities are my own assumptions written to be challenged, and the release dates are a forecast from an assumed velocity, not actuals.
+
+## The backlog in numbers
+
+- **34 user stories** in **6 epics**, from five personas (four from the review, one assumed internal role).
+- **107 story points** planned across **3 releases**; one 13-point story is deliberately left unplanned until a discovery spike splits it.
+- MoSCoW: **14 Must**, **16 Should**, **3 Could**, **1 Won't**. Every Must sits in R1; the lint fails otherwise.
+- **50 Gherkin scenarios**; **28** of them are executable and expand to **32 automated runs** against the prototype. The other **22** specify stories the prototype does not build, or checks that need a person.
+- **22 of 34** stories are already built in the prototype; for each one the lint requires at least one executable scenario, and for every unbuilt story it forbids one.
+- Forecast at an assumed 8–14 points per two-week sprint: R1 in **4 to 6 sprints**, all three releases in **8 to 14 sprints**. This is a planning forecast, not a commitment, and it lets points run over sprint boundaries; finishing whole stories inside each sprint can take longer.
 
 ## Walk-through (10 minutes)
 
@@ -24,15 +33,6 @@ An agile business-analysis package for one product: a **medical-device market-en
 | 12 | [UAT plan](uat/uat-plan.md), [scenarios](uat/acceptance-scenarios.md), [sign-off template](uat/signoff-template.md) | Entry/exit criteria, severity, roles, sign-off |
 | 13 | [Jira CSV](backlog/jira-import.csv) | Epics and stories with parent links, points, priority and fix version for Jira's CSV importer |
 
-## The backlog in numbers
-
-- **34 user stories** in **6 epics**, from five personas (four from the review, one assumed internal role).
-- **107 story points** planned across **3 releases**; one 13-point story is deliberately left unplanned until a discovery spike splits it.
-- MoSCoW: **14 Must**, **16 Should**, **3 Could**, **1 Won't**. Every Must sits in R1; the lint fails otherwise.
-- **46 Gherkin scenarios**; **24** of them are executable and expand to **26 automated runs** against the prototype. The other **22** specify stories the prototype does not build, or checks that need a person.
-- **22 of 34** stories are already built in the prototype; for each one the lint requires at least one executable scenario, and for every unbuilt story it forbids one.
-- Forecast at an assumed 8–14 points per two-week sprint: R1 in **4 to 6 sprints**, all three releases in **8 to 14 sprints**. This is a planning forecast, not a commitment.
-
 ## How the pieces check each other
 
 Everything is plain text in the repository and checked in CI:
@@ -45,10 +45,11 @@ Everything is plain text in the repository and checked in CI:
 | `pytest` (pytest-bdd + Playwright) | Any executable acceptance scenario failing against the pinned copy of the prototype in `prototype/` |
 | `tools/check_harness.py` | A Then step with no assertion, or a feature file not bound to the tests |
 | `tools/generate.py --check` | A stale story map, backlog table, Jira CSV, forecast, release plan, UAT list or site |
-| `tools/check_readme.py` | Any bold number in this README that differs from `metrics.json` |
-| `tools/mutate.py` | Plants **51 defects** — in the backlog, the Gherkin, the BPMN and UML, the prototype under test, the test harness, the forecast and this README — and fails unless every one is caught |
+| `tools/build_bpmn.py --check` | A `.bpmn` file that differs from its generator |
+| `tools/check_readme.py` | Any bold number in this README, or the assumed velocity, that differs from `metrics.json` |
+| `tools/mutate.py` | Plants **60 defects** — in the backlog, the Gherkin, the BPMN and UML, the prototype under test, the test harness, the forecast and this README — and fails unless the matching check reports every one (a crash or timeout does not count) |
 
-The mutation check matters because "all green" proves nothing on its own: each planted defect is a realistic mistake (a fee transcribed wrong, a 13-point story ticked as Small, a gateway branch without a label, a Then step whose assertion was deleted) and CI only passes if the relevant check goes red for it.
+The mutation check matters because "all green" proves nothing on its own: each planted defect is a realistic mistake (a fee transcribed wrong, a 13-point story ticked as Small, a gateway branch without a label, a Then step whose assertion was deleted) and CI only passes if the relevant check goes red for it. The defects were chosen by the author of the checks, so this shows that these mistakes are caught, not what share of unknown ones would be.
 
 ## Run it
 
@@ -62,6 +63,7 @@ npm ci
 
 python tools/lint_backlog.py                         # backlog + Gherkin
 python tools/validate_bpmn.py                        # BPMN XSD + lint
+python tools/build_bpmn.py --check                   # .bpmn files match the generator
 python tools/render_diagrams.py --check              # bpmn-js and Mermaid
 python -m pytest                                     # executable acceptance criteria
 python tools/check_harness.py
@@ -70,12 +72,13 @@ python tools/check_readme.py
 python tools/mutate.py                               # about 15 minutes
 ```
 
-To change the backlog, edit `backlog/stories.yaml` or a feature file, then run `python tools/generate.py`; to change a process, edit the model in `tools/build_bpmn.py` (or the `.bpmn` in a modeler) and run `python tools/render_diagrams.py`.
+To change the backlog, edit `backlog/stories.yaml` or a feature file, then run `python tools/generate.py`; to change a process, edit the model in `tools/build_bpmn.py`, then run `python tools/build_bpmn.py`, `python tools/render_diagrams.py` and `python tools/generate.py`.
 
 ## Limits worth knowing
 
 - **One author, no team.** Priorities, WSJF scores and story points are mine; in a real engagement the product owner scores value and the team estimates. The inception plan says where each would be replaced.
 - **The prototype is a concept.** Its rules were transcribed from HSA's public pages as read on 15 October 2026. The executable scenarios prove the prototype behaves as the acceptance criteria say, not that the rules are legally correct — that is the regulatory specialist's job in UAT.
+- **One prototype warning is wrong.** For Class B, IBR Condition 2, it says two HSA pages disagree about past rejections; both state the condition. The route shown is not affected, and the error is recorded in [`prototype/SOURCE.md`](prototype/SOURCE.md) until the review repository is corrected.
 - **The As-Is model comes from a task analysis, not observation.** Its decision points and dead ends are from the review's walkthrough for one persona.
 - **Jira CSV is untested in a live Jira.** It follows Atlassian's CSV import format (Issue Id / Parent Id), but no Jira account was used.
 - **The forecast has no history.** It shows the method; replace the assumed velocity with the team's first three sprints.

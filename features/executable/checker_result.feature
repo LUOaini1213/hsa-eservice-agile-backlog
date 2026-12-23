@@ -71,6 +71,26 @@ Feature: Show my answer on one page
       | Australia TGA (Device Registration Licence); EU Notified Body (qualifying EC/MDR/IVDR certificate) | Abridged route                                    |
       | Health Canada; US FDA (510(k), De Novo or PMA)                                                     | Immediate Class B Registration (IBR), Condition 2 |
 
+  @S-11 @executable
+  Scenario Outline: One failed condition rules out the Class B immediate route
+    When I answer these questions in order:
+      | question                          | answer                           |
+      | do with the device                | Bring it into Singapore (import) |
+      | registered with ACRA              | Yes                              |
+      | risk class                        | Class B                          |
+      | describe the device               | None of these                    |
+      | reference agencies                | US FDA (510(k), De Novo or PMA)  |
+      | marketed for at least three years | Yes                              |
+      | linked anywhere in the world      | <safety issue>                   |
+      | ever rejected                     | <rejected>                       |
+    Then the recommended route is "Abridged route"
+    And the route fees read "HSA fees: $560 application + $2,010 evaluation"
+
+    Examples:
+      | safety issue         | rejected             |
+      | Yes, or I'm not sure | No                   |
+      | No                   | Yes, or I'm not sure |
+
   @S-13 @executable
   Scenario: Class D device with no reference approvals goes to the full route
     When I answer these questions in order:
@@ -83,6 +103,48 @@ Feature: Show my answer on one page
     Then I see the result page after 5 questions
     And the recommended route is "Full route (Priority Review Scheme can be opted into)"
     And the indicative first-year fees are "$13,670"
+
+  @S-13 @executable
+  Scenario Outline: An excluded Class D implant cannot take the expedited route
+    When I answer these questions in order:
+      | question             | answer                                         |
+      | do with the device   | Bring it into Singapore (import)               |
+      | registered with ACRA | Yes                                            |
+      | risk class           | Class D (highest risk)                         |
+      | describe the device  | <category>                                     |
+      | reference agencies   | Health Canada; US FDA (510(k), De Novo or PMA) |
+      | ever rejected        | No                                             |
+    Then the recommended route is "<route>"
+    And the indicative first-year fees are "<total>"
+
+    Examples:
+      | category                                                                                         | route                                  | total  |
+      | None of these                                                                                    | Expedited Class D Registration (EDR)   | $7,600 |
+      | Active implantable device, or implant in contact with the central circulatory or nervous system | Abridged route                         | $7,920 |
+
+  @S-13 @executable
+  Scenario: A Class D device containing a drug uses the drug-device fees
+    When I answer these questions in order:
+      | question             | answer                                            |
+      | do with the device   | Bring it into Singapore (import)                  |
+      | registered with ACRA | Yes                                               |
+      | risk class           | Class D (highest risk)                            |
+      | describe the device  | It contains a registrable drug in a secondary role |
+      | reference agencies   | None of these                                     |
+    Then I see the result page after 5 questions
+    And the route fees read "HSA fees: $560 application + $75,600 evaluation"
+
+  @S-03 @executable
+  Scenario: A manufacturer without a UEN needs one licence and ACRA registration first
+    When I answer these questions in order:
+      | question             | answer                                |
+      | do with the device   | Make, assemble, package or label it   |
+      | registered with ACRA | No, not yet                           |
+      | risk class           | Class A (low risk)                    |
+    Then the dealer's licences are:
+      | licence                | fee    |
+      | Manufacturer's licence | $1,110 |
+    And "Do this first" says "Register a business entity with ACRA first"
 
   @S-21 @executable
   Scenario: A retailer needs no dealer's licence and no registration

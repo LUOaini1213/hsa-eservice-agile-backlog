@@ -19,7 +19,7 @@ The full scenario list, with how each is verified, is in [acceptance-scenarios.m
 1. **Automated acceptance scenarios** (`features/executable/`) must pass in CI on the UAT build before UAT starts. They are the regression baseline, not the UAT itself.
 2. **Scenario walkthroughs.** UAT testers re-run the R1 scenarios by hand on the UAT build, reading the result as an applicant would, and record Pass / Fail / Blocked.
 3. **Business-rule review.** A regulatory specialist checks the transcribed rules against HSA's current pages for the R1 personas (P1 and the IBR Condition 2 and EU+TGA examples) — scenario *A regulatory specialist confirms the document checklist matches the route guide*.
-4. **Task-based sessions.** Three to five people matching persona P1 complete task 1 of the [usability test plan](https://github.com/LUOaini1213/hsa-eservice-ux-review/blob/main/testing/usability-test-plan.md) on the UAT build. Acceptance threshold: at least 4 of 5 name the licences, route and total fee correctly, and none chooses an immediate route the rules exclude.
+4. **Task-based sessions.** Five people matching persona P1 complete task 1 of the [usability test plan](https://github.com/LUOaini1213/hsa-eservice-ux-review/blob/main/testing/usability-test-plan.md) on the UAT build. Acceptance threshold: at least 4 of 5 name the licences, route and total fee correctly, and none chooses an immediate route the rules exclude.
 5. **Accessibility.** Keyboard-only and NVDA + Chrome checks of the full P1 path (scenario *A screen reader announces each new question and the error*).
 
 ## 4. Entry criteria
@@ -44,7 +44,7 @@ The full scenario list, with how each is verified, is in [acceptance-scenarios.m
 | Product owner | Accepts or rejects the release; signs off |
 | Business analyst (UAT lead) | Prepares scenarios and data, runs triage, reports progress |
 | Regulatory specialist | Rule review; adjudicates "is this answer right?" |
-| UAT testers (3–5, persona P1 profile) | Execute scenarios and tasks |
+| UAT testers (5, persona P1 profile) | Execute scenarios and tasks |
 | Delivery team | Fixes defects; supports the environment |
 | Accessibility tester | Keyboard and screen-reader checks |
 
@@ -73,4 +73,4 @@ UAT would follow the last R1 sprint: one week of execution, two days for fixes a
 |---|---|
 | HSA pages change during UAT | Freeze the as-at date for UAT; re-run the rule review against live pages before sign-off |
 | Testers who do not match P1 | Screen on role and experience before booking |
-| Automated tests give false confidence | The mutation check plants defects in a copy of the prototype and requires the executable scenarios to catch every one |
+| Automated tests give false confidence | The mutation check plants chosen defects in a copy of the prototype and requires the executable scenarios to catch every one; it says nothing about defects nobody planted, which is why the rule review and walkthroughs remain |

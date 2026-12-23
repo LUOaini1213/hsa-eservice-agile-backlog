@@ -12,9 +12,9 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 | 4 | **S-27** Get alerted to broken links on guidance pages | E5 | R1 | Must | 3 | 5+8+8 | 7.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0/2 | no |
 | 5 | **S-07** Be told what to fix when I miss an answer | E1 | R1 | Must | 2 | 5+3+5 | 6.50 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2/0 | yes |
 | 6 | **S-10** Complete the checker with the keyboard alone | E1 | R1 | Must | 3 | 5+5+8 | 6.00 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/1 | yes |
-| 7 | **S-03** Get my dealer's licences from what my company will do | E1 | R1 | Must | 5 | 13+8+5 | 5.20 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/1 | yes |
+| 7 | **S-03** Get my dealer's licences from what my company will do | E1 | R1 | Must | 5 | 13+8+5 | 5.20 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2/1 | yes |
 | 8 | **S-05** Answer only the questions that matter to my case | E1 | R1 | Must | 5 | 8+5+3 | 3.20 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/0 | yes |
-| 9 | **S-11** See the fastest Class B registration route I qualify for | E2 | R1 | Must | 8 | 20+8+13 | 5.12 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | 2/0 | yes |
+| 9 | **S-11** See the fastest Class B registration route I qualify for | E2 | R1 | Must | 8 | 20+8+13 | 5.12 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | 3/0 | yes |
 | 10 | **S-19** Be warned of forfeiture before choosing an immediate route | E3 | R1 | Must | 2 | 8+5+13 | 13.00 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | 2/0 | yes |
 | 11 | **S-18** Be told where HSA's own pages disagree | E3 | R1 | Must | 3 | 8+5+13 | 8.67 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | 2/0 | yes |
 | 12 | **S-14** See fees as application plus evaluation with a first-year total | E2 | R1 | Must | 3 | 8+5+3 | 5.33 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/1 | yes |
@@ -28,7 +28,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 | 20 | **S-22** Print or save my answer as a PDF | E4 | R2 | Should | 1 | 3+1+1 | 5.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/0 | yes |
 | 21 | **S-12** See my Class C route, including the EU-Australia MRA rule | E2 | R2 | Should | 5 | 8+3+8 | 3.80 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/0 | yes |
 | 22 | **S-21** Retailers and re-exporters see what applies to them | E2 | R2 | Should | 3 | 5+2+3 | 3.33 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 2/0 | yes |
-| 23 | **S-13** See my Class D route, including drug-device and excluded categories | E2 | R2 | Should | 5 | 8+2+5 | 3.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/0 | yes |
+| 23 | **S-13** See my Class D route, including drug-device and excluded categories | E2 | R2 | Should | 5 | 8+2+5 | 3.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 3/0 | yes |
 | 24 | **S-26** Maintain route conditions in one table | E5 | R2 | Should | 8 | 8+3+13 | 3.00 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0/2 | no |
 | 25 | **S-28** Test rule changes before they are published | E5 | R2 | Should | 5 | 5+2+8 | 3.00 | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | 0/1 | no |
 | 26 | **S-23** Copy my answer as text for a colleague | E4 | R2 | Could | 2 | 3+1+1 | 2.50 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 1/0 | yes |
@@ -48,7 +48,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 **As** P1 (Regulatory executive at a distributor (Class B importer and wholesaler)), **I want** the "Check device's route" button and every self-help result link to open a working checker, **so that** I am not sent to google.com or a 404 page at the moment I need the answer.
 
 - Epic E5 · R1 · Must · 2 points (relative to S-08: Content change on two pages plus redirects for two dead URLs; more places than S-08 but no logic.)
-- WSJF 17.00: Every self-help journey currently ends in a 404 (A-02), so the fix is valuable before anything else ships.
+- WSJF 17.00: Most self-help results link to a 404 (A-02; 51 of 52 risk-class results on 15 October 2026), so the fix is valuable before anything else ships.
 - Depends on: nothing · Review issues: A-01, A-02
 - Acceptance: [The "Check device's route" button opens the checker](../features/spec/entry_and_upkeep.feature#L8); [Old checker addresses redirect instead of returning 404](../features/spec/entry_and_upkeep.feature#L15)
 - INVEST notes: I: Redirects can point to the Registration overview until the checker is live.; N: Redirect target and wording of the 404 page are open to discussion.; V: Removes the two dead ends in the As-Is model.; E: Six known failing links from the link audit.; S: Fits well inside one sprint.; T: Link audit returns zero failures for the checker URLs.
@@ -110,7 +110,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E1 · R1 · Must · 5 points (relative to S-14: Like S-14 it adds a result block, but also a multi-select question and five activity rules with exceptions (retail, re-export, own manufacture).)
 - WSJF 5.20: Licences are needed by every supplying company; decision 5 in the task analysis.
 - Depends on: nothing · Review issues: A-06
-- Acceptance: [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) (executable); [Test participants understand the activity options](../features/spec/manual_uat.feature#L29)
+- Acceptance: [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) (executable); [A manufacturer without a UEN needs one licence and ACRA registration first](../features/executable/checker_result.feature#L138) (executable); [Test participants understand the activity options](../features/spec/manual_uat.feature#L29)
 - INVEST notes: I: Can ship with the result page showing licences only.; N: Activity labels in plain language are open to testing.; V: Answers 'which licences?' directly.; E: Rules listed in the Quick Guide and licence page.; S: One question, one result block.; T: Activity combinations map to licence lists.
 
 ### S-05 Answer only the questions that matter to my case
@@ -130,7 +130,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E2 · R1 · Must · 8 points (relative to S-11: Anchor story for 8 points.)
 - WSJF 5.12: The route is the decision users find hardest and the one with a financial penalty when wrong.
 - Depends on: S-04, S-05 · Review issues: A-03, A-06, A-16
-- Acceptance: [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) (executable); [For Class B, EU and TGA approvals count as one](../features/executable/checker_result.feature#L55) (executable)
+- Acceptance: [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) (executable); [For Class B, EU and TGA approvals count as one](../features/executable/checker_result.feature#L55) (executable); [One failed condition rules out the Class B immediate route](../features/executable/checker_result.feature#L75) (executable)
 - INVEST notes: I: Needs class (S-04) and the conditional questions (S-05) in the same release.; N: Whether to show all open routes or only the fastest.; V: Answers decisions 1 and 2 in the task analysis.; E: Anchor.; S: Largest story that still fits one sprint.; T: Each condition combination maps to one route.
 
 ### S-19 Be warned of forfeiture before choosing an immediate route
@@ -140,7 +140,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E3 · R1 · Must · 2 points (relative to S-08: S-08 plus class-specific wording (forfeit for B, non-refund for C).)
 - WSJF 13.00: Highest risk reduction per point in the backlog.
 - Depends on: S-11 · Review issues: A-04
-- Acceptance: [P1's immediate route carries the forfeiture warning but no conflict warning](../features/executable/checker_trust.feature#L31) (executable); [No forfeiture warning when no immediate route is recommended](../features/executable/checker_trust.feature#L46) (executable)
+- Acceptance: [P1's immediate route carries the forfeiture warning but no conflict warning](../features/executable/checker_trust.feature#L33) (executable); [No forfeiture warning when no immediate route is recommended](../features/executable/checker_trust.feature#L48) (executable)
 - INVEST notes: I: Shown only for S-11's immediate routes, same release.; N: Placement.; V: Avoids lost registrations.; E: Two messages.; S: Hours.; T: Warning appears when an immediate route is recommended.
 
 ### S-18 Be told where HSA's own pages disagree
@@ -148,17 +148,17 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 **As** P1 (Regulatory executive at a distributor (Class B importer and wholesaler)), **I want** a warning when the overview and the route guide state a condition differently, with the stricter reading applied, **so that** I do not rely on the more permissive page and lose my fees.
 
 - Epic E3 · R1 · Must · 3 points (relative to S-14: Same as S-14: per-route flags and one warning block.)
-- WSJF 8.67: Guards the one decision with a forfeit penalty.
+- WSJF 8.67: Guards against relying on the more permissive page. The three conflicts affect ECR-1, ECR-2 and EDR (Classes C and D) only, so its Must and R1 placement should be challenged in the workshop.
 - Depends on: S-11 · Review issues: A-03
-- Acceptance: [Conflicting HSA pages are flagged for IBR Condition 2](../features/executable/checker_trust.feature#L16) (executable); [P1's immediate route carries the forfeiture warning but no conflict warning](../features/executable/checker_trust.feature#L31) (executable)
-- INVEST notes: I: Attaches to S-11's routes, same release.; N: Wording; whether to name the pages.; V: Prevents a costly wrong route.; E: Four known conflicts.; S: Days.; T: Warning appears for IBR Condition 2.
+- Acceptance: [Conflicting HSA pages are flagged for the Class C expedited route ECR-2](../features/executable/checker_trust.feature#L16) (executable); [P1's immediate route carries the forfeiture warning but no conflict warning](../features/executable/checker_trust.feature#L33) (executable)
+- INVEST notes: I: Attaches to S-11's routes, same release.; N: Wording; whether to name the pages.; V: Prevents a costly wrong route.; E: Three known conflicts (ECR-1, ECR-2, EDR).; S: Days.; T: Warning appears for ECR-2 (Class C).
 
 ### S-14 See fees as application plus evaluation with a first-year total
 
 **As** P1 (Regulatory executive at a distributor (Class B importer and wholesaler)), **I want** the route's application and evaluation fees and an indicative total including licences, **so that** I can budget without adding figures from three tables.
 
 - Epic E2 · R1 · Must · 3 points (relative to S-14: Anchor story for 3 points.)
-- WSJF 5.33: Removes arithmetic (A-08), a frequent support question in the task model.
+- WSJF 5.33: Removes arithmetic the applicant does today (A-08; decisions 4 and 8 in the task analysis).
 - Depends on: S-03, S-11 · Review issues: A-08
 - Acceptance: [Class B importer and wholesaler with one FDA clearance (persona P1)](../features/executable/checker_result.feature#L15) (executable); [A finance colleague can reproduce the total from HSA's fees page](../features/spec/manual_uat.feature#L23)
 - INVEST notes: I: Totals licence fees (S-03) and route fees (S-11), both in R1.; N: Whether to include retention fees.; V: Budget in one figure.; E: Anchor.; S: Days.; T: Total for P1 is a fixed figure.
@@ -180,7 +180,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E1 · R1 · Must · 3 points (relative to S-14: Same as S-14: state handling plus discarding answers to questions no longer shown.)
 - WSJF 4.33: A stale answer driving the route would be a wrong answer, not just an annoyance.
 - Depends on: S-05 · Review issues: A-03
-- Acceptance: [Going back keeps my earlier answer](../features/executable/checker_questions.feature#L73) (executable); [Changing answers from the result starts again at the first question](../features/executable/checker_trust.feature#L88) (executable)
+- Acceptance: [Going back keeps my earlier answer](../features/executable/checker_questions.feature#L73) (executable); [Changing answers from the result starts again at the first question](../features/executable/checker_trust.feature#L90) (executable)
 - INVEST notes: I: Discarding hidden answers depends on S-05's show-conditions, same release.; N: A summary page with edit links is an alternative.; V: Corrections without restarting.; E: Known state model.; S: Within a sprint.; T: Previous selection is still checked after Back.
 
 ### S-02 See what the checker covers and its as-at date before I start
@@ -210,7 +210,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E3 · R2 · Should · 2 points (relative to S-08: S-08 plus a source registry.)
 - WSJF 6.00: Builds trust; cheap once sources are catalogued.
 - Depends on: S-11 · Review issues: A-03
-- Acceptance: [Every source link opens the HSA page in a new tab](../features/executable/checker_trust.feature#L57) (executable)
+- Acceptance: [Every source link opens the HSA page in a new tab](../features/executable/checker_trust.feature#L59) (executable)
 - INVEST notes: I: S-11 ships in R1.; N: Inline or footnote style.; V: Users can verify.; E: Known source list.; S: Days.; T: Links present and open in a new tab.
 
 ### S-06 See an honest progress count
@@ -230,7 +230,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E2 · R2 · Should · 2 points (relative to S-08: S-08 plus class-dependent variants for Class A and re-export.)
 - WSJF 5.00: Answers decisions 6 and 7; secondary to the route.
 - Depends on: S-03 · Review issues: A-06
-- Acceptance: [Quality system evidence is a choice of one, with a Class A declaration](../features/executable/checker_result.feature#L111) (executable)
+- Acceptance: [Quality system evidence is a choice of one, with a Class A declaration](../features/executable/checker_result.feature#L173) (executable)
 - INVEST notes: I: S-03 ships in R1.; N: Order of options.; V: Prevents over-preparing.; E: Short lists.; S: Days.; T: List shown under each licence.
 
 ### S-22 Print or save my answer as a PDF
@@ -240,7 +240,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E4 · R2 · Should · 1 points (relative to S-08: Browser print plus a print stylesheet.)
 - WSJF 5.00: Low effort, moderate value.
 - Depends on: S-11 · Review issues: none
-- Acceptance: [The answer can be printed or saved as PDF](../features/executable/checker_trust.feature#L67) (executable)
+- Acceptance: [The answer can be printed or saved as PDF](../features/executable/checker_trust.feature#L69) (executable)
 - INVEST notes: I: S-11 ships in R1.; N: PDF generation server-side is an option.; V: Record for the team.; E: Known.; S: Hours.; T: Print dialog is requested.
 
 ### S-12 See my Class C route, including the EU-Australia MRA rule
@@ -260,7 +260,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E2 · R2 · Should · 3 points (relative to S-14: Same as S-14: two alternative result variants.)
 - WSJF 3.33: Smaller groups; avoids misleading them.
 - Depends on: S-03 · Review issues: A-06
-- Acceptance: [A retailer needs no dealer's licence and no registration](../features/executable/checker_result.feature#L88) (executable); [Import solely for re-export uses the Special Access Route](../features/executable/checker_result.feature#L100) (executable)
+- Acceptance: [A retailer needs no dealer's licence and no registration](../features/executable/checker_result.feature#L150) (executable); [Import solely for re-export uses the Special Access Route](../features/executable/checker_result.feature#L162) (executable)
 - INVEST notes: I: S-03 ships in R1.; N: Depth of re-export guidance.; V: Correct short answer.; E: Two variants.; S: Days.; T: Retail path shows no licence.
 
 ### S-13 See my Class D route, including drug-device and excluded categories
@@ -270,7 +270,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E2 · R2 · Should · 5 points (relative to S-11: Smaller than S-11: three route variants, separate drug-device fee table.)
 - WSJF 3.00: Fewer applicants than Class B, high fees at stake.
 - Depends on: S-11 · Review issues: A-03
-- Acceptance: [Class D device with no reference approvals goes to the full route](../features/executable/checker_result.feature#L75) (executable)
+- Acceptance: [Class D device with no reference approvals goes to the full route](../features/executable/checker_result.feature#L95) (executable); [An excluded Class D implant cannot take the expedited route](../features/executable/checker_result.feature#L108) (executable); [A Class D device containing a drug uses the drug-device fees](../features/executable/checker_result.feature#L126) (executable)
 - INVEST notes: I: S-11 ships in R1.; N: Category grouping.; V: Covers the highest-fee class.; E: Mirrors S-11.; S: Within a sprint.; T: Full route and fee for a Class D device without approvals.
 
 ### S-26 Maintain route conditions in one table
@@ -300,7 +300,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 - Epic E4 · R2 · Could · 2 points (relative to S-08: S-08 plus a plain-text renderer that must stay in step with the page.)
 - WSJF 2.50: Nice to have.
 - Depends on: S-11 · Review issues: none
-- Acceptance: [The answer can be copied as text for a colleague](../features/executable/checker_trust.feature#L77) (executable)
+- Acceptance: [The answer can be copied as text for a colleague](../features/executable/checker_trust.feature#L79) (executable)
 - INVEST notes: I: S-11 ships in R1.; N: Markdown or plain text.; V: Sharing.; E: Known.; S: Days.; T: Clipboard text contains the route.
 
 ### S-33 Answer the consent question with Yes or No, not both
@@ -368,7 +368,7 @@ Order: release, then WSJF (cost of delay / job size), highest first, except that
 **As** P1 (Regulatory executive at a distributor (Class B importer and wholesaler)), **I want** a link that restores my answers, **so that** I can check a fact with a colleague and come back.
 
 - Epic E4 · R3 · Could · 5 points (relative to S-14: Bigger than S-14: state encoding, versioning when rules change, privacy review.)
-- WSJF 1.20: Most users finish in one sitting (8 questions at most).
+- WSJF 1.20: The checker is short (9 questions at most), so few sessions should need saving; an assumption.
 - Depends on: S-05 · Review issues: none
 - Acceptance: [A saved link restores my answers](../features/spec/take_away.feature#L6); [A saved link made under older rules says so](../features/spec/take_away.feature#L14)
 - INVEST notes: I: S-05 ships in R1.; N: Link vs. account-based save.; V: Interrupted sessions.; E: Known pattern; privacy review adds uncertainty.; S: Within a sprint.; T: Link restores the same result.

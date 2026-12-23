@@ -4,7 +4,8 @@ A green CI run is only evidence if the checks can fail. Each mutant below is a
 realistic mistake in the backlog, the acceptance criteria, the process models,
 the prototype under test, the test harness, or the published numbers. For each
 one the runner copies the repository to a temporary folder, applies the edit,
-runs the check that should catch it and requires that check to FAIL. It first
+runs the check that should catch it and requires that check to report a finding.
+A crash or a browser timeout is not a finding, so it does not count. It first
 runs every check on an unmodified copy and requires them all to PASS.
 
   python tools/mutate.py                 # all mutants
@@ -39,6 +40,15 @@ CHECKS = {
     "readme": [PY, "tools/check_readme.py"],
     "render": [PY, "tools/render_diagrams.py", "--check"],
 }
+
+
+def reported(check: str, code: int, out: str) -> bool:
+    """True if the check failed because it found something, not because it broke."""
+    if code == 0:
+        return False
+    if check == "acceptance":
+        return "AssertionError" in out
+    return any(ln.startswith("FAIL") for ln in out.splitlines())
 
 
 @dataclass
@@ -163,6 +173,25 @@ MUTANTS: list[Mutant] = [
     m("P14", "prototype", "a document dropped from the checklist", "prototype/rules.js",
       '    "Letter of Authorisation",\n', "", "acceptance"),
 
+    m("P15", "prototype", "safety issue ignored for IBR Condition 1", "prototype/rules.js",
+      'n >= 1 && marketed && clean && neverRejected) add("ibr1"', 'n >= 1 && marketed && neverRejected) add("ibr1"', "acceptance"),
+    m("P16", "prototype", "past rejection ignored for IBR Condition 1", "prototype/rules.js",
+      'n >= 1 && marketed && clean && neverRejected) add("ibr1"', 'n >= 1 && marketed && clean) add("ibr1"', "acceptance"),
+    m("P17", "prototype", "excluded implant offered the expedited Class D route", "prototype/rules.js",
+      'if (!excluded && n >= 2 && neverRejected) add("edr"', 'if (n >= 2 && neverRejected) add("edr"', "acceptance"),
+    m("P18", "prototype", "drug-device full evaluation fee wrong", "prototype/rules.js",
+      'full: [75600, 310]', 'full: [76500, 310]', "acceptance"),
+    m("P19", "prototype", "expedited Class D evaluation fee wrong", "prototype/rules.js",
+      'edr: [5930, 180]', 'edr: [5390, 180]', "acceptance"),
+    m("P20", "prototype", "abridged Class B evaluation fee wrong", "prototype/rules.js",
+      'abridged: [2010, 100]', 'abridged: [2100, 100]', "acceptance"),
+    m("P21", "prototype", "no warning that ACRA registration comes first", "prototype/rules.js",
+      'if (a.acra === "no") blockers', 'if (false) blockers', "acceptance"),
+    m("P22", "prototype", "manufacturer's licence omitted", "prototype/rules.js",
+      'if (acts.includes("manufacture")) out.push', 'if (false) out.push', "acceptance"),
+    m("P23", "prototype", "expedited Class C (ECR-2) evaluation fee wrong", "prototype/rules.js",
+      'ecr2: [3340, 120]', 'ecr2: [3430, 120]', "acceptance"),
+
     # --- test harness --------------------------------------------------------------
     m("H01", "harness", "a Then step's assertion removed", "tests/acceptance/test_acceptance.py",
       "    assert m and m.group(1) == amount, text\n", "    pass\n", "harness"),
@@ -208,7 +237,7 @@ def apply(mut: Mutant, root: pathlib.Path):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--group")
+    ap.add_argument("--group", choices=sorted({x.group for x in MUTANTS}))
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args()
     muts = [x for x in MUTANTS if not args.group or x.group == args.group]
@@ -232,7 +261,7 @@ def main() -> int:
             apply(x, work)
             t = time.time()
             code, out = run(x.check, work)
-            caught = code != 0
+            caught = reported(x.check, code, out)
             last = [ln for ln in out.strip().splitlines() if ln.strip()]
             why = next((ln.strip() for ln in last if ln.strip().startswith(("-", "FAIL", "E ", "FAILED"))), last[-1] if last else "")
             print(f"{'caught  ' if caught else 'SURVIVED'} {x.id} [{x.group}] {x.what} ({x.check}, {time.time() - t:.0f}s): {why[:150]}")
