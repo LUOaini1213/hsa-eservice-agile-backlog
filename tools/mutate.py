@@ -215,6 +215,11 @@ MUTANTS: list[Mutant] = [
       'if (!excluded && n >= 2 && neverRejected) add("ecr2"', 'if (n >= 2 && neverRejected) add("ecr2"', "acceptance"),
     m("P35", "prototype", "past rejection ignored for EDR (stricter reading not applied)", "prototype/rules.js",
       'if (!excluded && n >= 2 && neverRejected) add("edr"', 'if (!excluded && n >= 2) add("edr"', "acceptance"),
+    m("P36", "prototype", "false conflict warning for IBR Condition 2", "prototype/rules.js",
+      'add("ibr2", "immediate", t, { forfeitWarning: true });',
+      'add("ibr2", "immediate", t, { forfeitWarning: true, sourcesDiffer: "S03 and S06 differ." });', "acceptance"),
+    m("P37", "prototype", "no answer for retail plus re-export", "prototype/rules.js",
+      '} else if (acts.includes("retail") && !supplies(a)) {', '} else if (false) {', "acceptance"),
 
     # --- test harness --------------------------------------------------------------
     m("H01", "harness", "a Then step's assertion removed", "tests/acceptance/test_acceptance.py",

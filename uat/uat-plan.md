@@ -50,7 +50,7 @@ The full scenario list, with how each is verified, is in [acceptance-scenarios.m
 
 ## 7. Test data
 
-Persona answer sets taken from the executable scenarios, so manual and automated runs use the same cases: P1 (Class B importer and wholesaler, FDA 510(k), marketed 3+ years, clean history), P2 (Class C, EU and TGA via MRA), IBR Condition 2 (Health Canada + FDA), ECR-2 (Class C, Health Canada + FDA; needs the Class C route from S-12, planned for R2), Class A importer, retail-only, re-export-only, "I don't know the class". No real company or device data is used.
+Persona answer sets taken from the executable scenarios, so manual and automated runs use the same cases: P1 (Class B importer and wholesaler, FDA 510(k), marketed 3+ years, clean history), P2 (Class C, EU and TGA via MRA), IBR Condition 2 (Health Canada + FDA), ECR-2 (Class C, Health Canada + FDA; needs the Class C route from S-12, planned for R2), Class A importer, retail-only, re-export-only, retail plus re-export, "I don't know the class". No real company or device data is used.
 
 ## 8. Defect severity
 

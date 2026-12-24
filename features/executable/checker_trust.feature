@@ -44,6 +44,21 @@ Feature: Let me trust the answer and act on it
     Then I see a warning containing "an error in eligibility forfeits the registration"
     And I do not see a warning containing "HSA pages differ"
 
+  @S-18 @executable
+  Scenario: IBR Condition 2 carries no conflict warning, as its guide states the past-rejection condition
+    When I answer these questions in order:
+      | question                          | answer                                         |
+      | do with the device                | Bring it into Singapore (import)               |
+      | registered with ACRA              | Yes                                            |
+      | risk class                        | Class B                                        |
+      | describe the device               | None of these                                  |
+      | reference agencies                | Health Canada; US FDA (510(k), De Novo or PMA) |
+      | marketed for at least three years | No, or I'm not sure                            |
+      | linked anywhere in the world      | No                                             |
+      | ever rejected                     | No                                             |
+    Then the recommended route is "Immediate Class B Registration (IBR), Condition 2"
+    And I do not see a warning containing "HSA pages differ"
+
   @S-19 @executable
   Scenario: No forfeiture warning when no immediate route is recommended
     When I answer these questions in order:

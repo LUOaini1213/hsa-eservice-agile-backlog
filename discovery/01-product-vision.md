@@ -9,7 +9,7 @@
 **the** market-entry checker **is a** guided pre-application questionnaire
 **that** turns up to nine factual questions into one cited answer: licences, the fastest eligible route, fees with a first-year total, the document checklist and the SHARE access steps.
 **Unlike** the current route table and guides, whose conditions differ between pages, and the requirements checker that HSA's own tools link to but which returns HTTP 404,
-**our product** applies the stricter reading wherever pages disagree, says so, and warns before the one choice that forfeits fees.
+**our product** applies the stricter reading wherever pages disagree, warns when a route's guide leaves out a condition that the overview lists, and warns before the one choice that forfeits fees.
 
 The 13 / 19 / 9 figures are task-model estimates for persona P1 from the review ([task analysis](https://github.com/LUOaini1213/hsa-eservice-ux-review/blob/main/review/03-task-analysis.md)), not observations of real users.
 
